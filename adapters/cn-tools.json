@@ -1,0 +1,367 @@
+{
+  "captured": "2026-12-11",
+  "endpoint": "https://mcp.canva.cn/mcp",
+  "tools": {
+    "autofill-design": {
+      "required": [
+        "data"
+      ],
+      "allowed": [
+        "brand_template_id",
+        "design_id",
+        "update_in_place",
+        "title",
+        "data",
+        "user_intent"
+      ]
+    },
+    "comment-on-design": {
+      "required": [
+        "design_id",
+        "message_plaintext"
+      ],
+      "allowed": [
+        "design_id",
+        "message_plaintext",
+        "user_intent"
+      ]
+    },
+    "copy-design": {
+      "required": [
+        "design_id"
+      ],
+      "allowed": [
+        "design_id",
+        "page_numbers",
+        "user_intent"
+      ]
+    },
+    "create-design-from-brand-template": {
+      "required": [
+        "brand_template_id"
+      ],
+      "allowed": [
+        "brand_template_id",
+        "page_numbers",
+        "user_intent"
+      ]
+    },
+    "create-folder": {
+      "required": [
+        "name",
+        "parent_folder_id"
+      ],
+      "allowed": [
+        "name",
+        "parent_folder_id",
+        "user_intent"
+      ]
+    },
+    "edit-design": {
+      "required": [
+        "transaction_id"
+      ],
+      "allowed": [
+        "transaction_id",
+        "page_index",
+        "operations",
+        "finalize",
+        "is_responsive",
+        "is_empty",
+        "is_editable",
+        "user_intent"
+      ]
+    },
+    "export-design": {
+      "required": [
+        "design_id",
+        "format"
+      ],
+      "allowed": [
+        "design_id",
+        "format",
+        "user_intent"
+      ]
+    },
+    "generate-design": {
+      "required": [
+        "query",
+        "design_type"
+      ],
+      "allowed": [
+        "query",
+        "design_type",
+        "template_ids",
+        "user_intent"
+      ]
+    },
+    "get-assets": {
+      "required": [
+        "asset_ids"
+      ],
+      "allowed": [
+        "asset_ids",
+        "user_intent"
+      ]
+    },
+    "get-brand-template-dataset": {
+      "required": [
+        "template_id"
+      ],
+      "allowed": [
+        "template_id",
+        "user_intent"
+      ]
+    },
+    "get-design-dataset": {
+      "required": [
+        "design_id"
+      ],
+      "allowed": [
+        "design_id",
+        "user_intent"
+      ]
+    },
+    "get-design-pages": {
+      "required": [
+        "design_id"
+      ],
+      "allowed": [
+        "design_id",
+        "offset",
+        "limit",
+        "user_intent"
+      ]
+    },
+    "get-export-formats": {
+      "required": [
+        "design_id"
+      ],
+      "allowed": [
+        "design_id",
+        "user_intent"
+      ]
+    },
+    "get-logged-in-account-details": {
+      "required": [],
+      "allowed": [
+        "user_intent"
+      ]
+    },
+    "help": {
+      "required": [
+        "prompt"
+      ],
+      "allowed": [
+        "prompt",
+        "user_intent"
+      ]
+    },
+    "import-design-from-url": {
+      "required": [
+        "url",
+        "name"
+      ],
+      "allowed": [
+        "url",
+        "name",
+        "intended_design_type",
+        "user_intent"
+      ]
+    },
+    "list-brand-kits": {
+      "required": [],
+      "allowed": [
+        "continuation",
+        "limit",
+        "resolve_icon_thumbnails",
+        "user_intent"
+      ]
+    },
+    "list-comments": {
+      "required": [
+        "design_id"
+      ],
+      "allowed": [
+        "design_id",
+        "limit",
+        "continuation",
+        "user_intent"
+      ]
+    },
+    "list-folder-items": {
+      "required": [
+        "folder_id"
+      ],
+      "allowed": [
+        "folder_id",
+        "item_types",
+        "sort_by",
+        "continuation",
+        "user_intent"
+      ]
+    },
+    "list-replies": {
+      "required": [
+        "design_id",
+        "comment_id"
+      ],
+      "allowed": [
+        "design_id",
+        "comment_id",
+        "limit",
+        "continuation",
+        "user_intent"
+      ]
+    },
+    "merge-designs": {
+      "required": [
+        "type",
+        "operations"
+      ],
+      "allowed": [
+        "type",
+        "title",
+        "design_id",
+        "operations",
+        "user_intent"
+      ]
+    },
+    "move-item-to-folder": {
+      "required": [
+        "item_id",
+        "to_folder_id"
+      ],
+      "allowed": [
+        "item_id",
+        "to_folder_id",
+        "user_intent"
+      ]
+    },
+    "read-design": {
+      "required": [
+        "design_id"
+      ],
+      "allowed": [
+        "design_id",
+        "open_transaction",
+        "transaction_id",
+        "filter",
+        "user_intent"
+      ]
+    },
+    "reply-to-comment": {
+      "required": [
+        "design_id",
+        "comment_id",
+        "message_plaintext"
+      ],
+      "allowed": [
+        "design_id",
+        "comment_id",
+        "message_plaintext",
+        "user_intent"
+      ]
+    },
+    "resize-design": {
+      "required": [
+        "design_id",
+        "design_type"
+      ],
+      "allowed": [
+        "design_id",
+        "design_type",
+        "user_intent"
+      ]
+    },
+    "resolve-shortlink": {
+      "required": [
+        "shortlink_id"
+      ],
+      "allowed": [
+        "shortlink_id",
+        "user_intent"
+      ]
+    },
+    "search-brand-templates": {
+      "required": [],
+      "allowed": [
+        "query",
+        "dataset",
+        "design_types",
+        "continuation",
+        "limit",
+        "brand_kit_id",
+        "user_intent"
+      ]
+    },
+    "search-designs": {
+      "required": [],
+      "allowed": [
+        "query",
+        "ownership",
+        "sort_by",
+        "design_types",
+        "limit",
+        "continuation",
+        "user_intent"
+      ]
+    },
+    "search-folders": {
+      "required": [],
+      "allowed": [
+        "query",
+        "ownership",
+        "limit",
+        "continuation",
+        "user_intent"
+      ]
+    },
+    "upload-asset-from-url": {
+      "required": [
+        "url",
+        "name"
+      ],
+      "allowed": [
+        "url",
+        "name",
+        "user_intent"
+      ]
+    }
+  },
+  "generation": [
+    "poster",
+    "presentation",
+    "xiaohongshu",
+    "resume"
+  ],
+  "operations": [
+    "update_title",
+    "replace_text",
+    "update_fill",
+    "insert_fill",
+    "delete_element",
+    "find_and_replace_text",
+    "position_element",
+    "resize_element",
+    "format_text",
+    "add_text",
+    "insert_shape",
+    "replace_shape",
+    "add_page",
+    "update_opacity",
+    "layer_element",
+    "recolor_element",
+    "rotate_element",
+    "group_elements",
+    "ungroup_elements",
+    "flip_media",
+    "crop_media",
+    "reorder_page",
+    "replace_speaker_notes",
+    "update_text_anchoring",
+    "update_stroke_properties",
+    "update_line_properties",
+    "update_autofill_field"
+  ]
+}

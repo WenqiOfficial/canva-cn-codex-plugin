@@ -1,0 +1,7 @@
+可画中国版 Codex 增强插件 / Canva CN for Codex
+Community adaptation maintained by WenqiOfficial. Not affiliated with or endorsed by Canva.
+Based on Canva Skills (https://github.com/canva-sdks/canva-skills), Apache License 2.0.
+The Codex packaging, China service configuration, tool routing, permissions,
+Chinese instructions, selected skill excerpts and reference materials were
+modified for this distribution. See upstream.lock.json for the original revision.
+Canva and 可画 are trademarks of their respective owners.

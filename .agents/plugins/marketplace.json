@@ -1,0 +1,21 @@
+{
+  "name": "canva-cn-skills",
+  "interface": {
+    "displayName": "可画中国版 · Codex 增强版"
+  },
+  "plugins": [
+    {
+      "name": "canva-cn",
+      "source": {
+        "source": "local",
+        "path": "./plugins/canva-cn"
+      },
+      "description": "用可画中国版制作海报、演示文稿、小红书笔记和简历，编辑设计、检查品牌并批量填充模板。",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

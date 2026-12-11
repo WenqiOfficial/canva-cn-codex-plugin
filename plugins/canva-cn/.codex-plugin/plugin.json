@@ -1,0 +1,40 @@
+{
+  "name": "canva-cn",
+  "version": "1.0.0",
+  "description": "用可画中国版制作海报、演示文稿、小红书笔记和简历，编辑设计、检查品牌并批量填充模板。",
+  "author": {
+    "name": "WenqiOfficial",
+    "url": "https://github.com/WenqiOfficial"
+  },
+  "homepage": "https://github.com/WenqiOfficial/canva-cn-codex-plugin",
+  "repository": "https://github.com/WenqiOfficial/canva-cn-codex-plugin",
+  "keywords": [
+    "canva",
+    "可画",
+    "中国版",
+    "design",
+    "海报",
+    "小红书",
+    "PPT",
+    "模板"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "可画中国版 · Codex 增强版",
+    "shortDescription": "可画中国版的 15 个设计技能",
+    "longDescription": "用可画中国版制作海报、演示文稿、小红书笔记和简历，编辑设计、检查品牌并批量填充模板。 社区维护，使用可画中国版账号授权。",
+    "developerName": "WenqiOfficial",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/WenqiOfficial/canva-cn-codex-plugin",
+    "defaultPrompt": [
+      "把这份提纲做成可画演示文稿",
+      "设计一套小红书笔记封面",
+      "用这份表格批量填充品牌模板"
+    ]
+  }
+}

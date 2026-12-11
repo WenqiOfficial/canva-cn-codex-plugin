@@ -1,0 +1,99 @@
+name: 同步可画中国版
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canva-cn-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: 查询上游最新正式 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/canva-sdks/canva-skills/releases/latest > "$RUNNER_TEMP/release.json"
+          jq -e '.draft == false and .prerelease == false' "$RUNNER_TEMP/release.json" >/dev/null
+
+      - name: 从发布标签生成并检查 15 个中国版技能
+        run: |
+          set -euo pipefail
+          node scripts/sync.mjs "$RUNNER_TEMP/release.json"
+          git add -- .agents/plugins/marketplace.json plugins/canva-cn upstream.lock.json
+          git diff --cached --check
+          echo "VERSION=$(jq -r .version upstream.lock.json)" >> "$GITHUB_ENV"
+          echo "SOURCE_SHA=$(jq -r .revision upstream.lock.json)" >> "$GITHUB_ENV"
+          echo "SOURCE_VERSION=$(jq -r .upstreamVersion upstream.lock.json)" >> "$GITHUB_ENV"
+          echo "SOURCE_ID=$(jq -r .releaseId upstream.lock.json)" >> "$GITHUB_ENV"
+
+      - name: 判断是否需要发布
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "v$VERSION" --json isDraft,isPrerelease --jq '.isDraft == false and .isPrerelease == false' | grep -qx true; then
+            git diff --cached --quiet || { echo '已发布版本产生差异，请核对适配规则并升级中国版版本号。'; exit 1; }
+            echo "中国版 v$VERSION 已发布。上游 Release $SOURCE_ID，提交 $SOURCE_SHA。" >> "$GITHUB_STEP_SUMMARY"
+            echo 'needed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'needed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 打包、校验并同步到 main
+        if: steps.publish.outputs.needed == 'true'
+        run: |
+          set -euo pipefail
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Sync Canva CN v$VERSION from Canva Skills release $SOURCE_ID"
+          fi
+          sha=$(git rev-parse HEAD)
+          zip="canva-cn-codex-plugin-v$VERSION.zip"
+          git archive --format=zip --prefix=canva-cn/ -o "$zip" "$sha" -- \
+            .agents/plugins/marketplace.json plugins/canva-cn README.md LICENSE NOTICE upstream.lock.json
+          unzip -tq "$zip"
+          test "$(unzip -Z1 "$zip" | grep -c '/SKILL.md$')" -eq 15
+          unzip -p "$zip" canva-cn/plugins/canva-cn/.mcp.json | jq -e '.mcpServers["canva-cn"].url == "https://mcp.canva.cn/mcp"'
+          sha256sum "$zip" > "$zip.sha256"
+          git push origin HEAD:refs/heads/main
+          echo "TARGET=$sha" >> "$GITHUB_ENV"
+          echo "ZIP=$zip" >> "$GITHUB_ENV"
+
+      - name: 发布独立版本和 SHA-256 校验文件
+        if: steps.publish.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            echo "基于 [Canva Skills $SOURCE_VERSION](https://github.com/canva-sdks/canva-skills/tree/$SOURCE_SHA) 适配，官方 Release ID 为 $SOURCE_ID。"
+            echo
+            echo '包含 15 个 Codex 技能、可画中国版 MCP 配置和工具参数速查表。社区维护，使用 canva.cn 账号授权。'
+            echo
+            echo "下载 ZIP 后先解压，按 [安装说明]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TARGET/README.md#安装) 添加插件市场。"
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" "$ZIP" "$ZIP.sha256" --target "$TARGET" --latest \
+            --title "可画中国版 v$VERSION · 上游 $SOURCE_VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+          echo "[已发布中国版 v$VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION)" >> "$GITHUB_STEP_SUMMARY"
