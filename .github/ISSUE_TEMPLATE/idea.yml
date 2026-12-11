@@ -1,0 +1,19 @@
+name: 建议新功能
+description: 分享你想在可画中国版里完成的设计任务
+title: "[建议] "
+body:
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 你想对 Codex 说什么？
+      description: 用一句话描述你的需求，示例数据请用虚构内容。
+      placeholder: 把这张活动海报做成一套不同尺寸的宣传图，并按渠道命名。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 希望得到什么结果？
+      placeholder: 每个渠道一份可编辑的设计，原稿保持不变。
+    validations:
+      required: true

@@ -1,92 +1,166 @@
-# 可画中国版
+<p align="center">
+  <img src="plugins/canva-cn/assets/logo.png" width="80" height="80" alt="Canva 可画">
+</p>
 
-[下载最新版本](https://github.com/WenqiOfficial/canva-cn-codex-plugin/releases/latest) · [同步记录](https://github.com/WenqiOfficial/canva-cn-codex-plugin/actions/workflows/sync-release.yml) · [上游 Canva Skills](https://github.com/canva-sdks/canva-skills)
+<h1 align="center">可画中国版</h1>
 
-用可画中国版账号在 Codex 里做设计、改稿、检查品牌规范或批量填充模板。这款社区插件包含 **15 个技能**，只连接 `https://mcp.canva.cn/mcp`。
+<p align="center">
+  在 Codex 里用中文做海报、PPT、小红书和简历，也能改稿、套用模板和批量生成。<br>
+  <sub>社区维护的 Codex 插件 · 使用 canva.cn 账号登录</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/WenqiOfficial/canva-cn-codex-plugin/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/WenqiOfficial/canva-cn-codex-plugin?style=flat&amp;label=release&amp;color=6956E8"></a>
+  <a href="#技能一览"><img alt="15 个 Codex 技能" src="https://img.shields.io/badge/Codex-15%20skills-008F99?style=flat"></a>
+  <a href="https://github.com/WenqiOfficial/canva-cn-codex-plugin/actions/workflows/sync-release.yml"><img alt="上游同步状态" src="https://img.shields.io/github/actions/workflow/status/WenqiOfficial/canva-cn-codex-plugin/sync-release.yml?branch=main&amp;label=sync&amp;style=flat"></a>
+</p>
+
+<p align="center">
+  <a href="#安装"><strong>安装</strong></a>　·　<a href="#试一试">试一试</a>　·　<a href="#常见问题">常见问题</a>　·　<a href="https://github.com/WenqiOfficial/canva-cn-codex-plugin/issues/new/choose">反馈</a>
+</p>
 
 ## 安装
 
-在支持插件和 DCR 登录的 Codex CLI 中执行以下命令。若安装时已在浏览器完成授权，可跳过最后一行。
+任选一种方式安装，再用可画中国版账号授权。
+
+### 从插件市场安装
+
+在 Codex 的插件页面选择 **添加插件市场**，把下面的 GitHub 仓库名粘贴到 **来源**。
+
+```text
+WenqiOfficial/canva-cn-codex-plugin
+```
+
+点击 **添加**，再找到 **可画中国版**，点击 **安装**。
+
+### 让 AI 帮你安装
+
+把这句话发给能操作本机终端的 AI 助手。
+
+```text
+请在 Codex 添加这个 GitHub 插件市场，
+安装「可画中国版」并引导我登录。
+WenqiOfficial/canva-cn-codex-plugin
+```
+
+<details>
+<summary>使用命令行或下载 ZIP 安装</summary>
+
+**Codex CLI**
 
 ```sh
 codex plugin marketplace add WenqiOfficial/canva-cn-codex-plugin
 codex plugin add canva-cn@canva-cn-skills
+```
+
+**ZIP 安装**
+
+从 [最新版本](https://github.com/WenqiOfficial/canva-cn-codex-plugin/releases/latest) 下载 `canva-cn-codex-plugin-v*.zip`，完整解压并保留隐藏目录。在包含 `.agents` 和 `plugins` 的 `canva-cn` 目录中执行以下命令。
+
+```sh
+codex plugin marketplace add .
+codex plugin add canva-cn@canva-cn-skills
+```
+
+如果没有弹出登录页面且尚未授权，执行以下命令。
+
+```sh
 codex mcp login canva-cn --oauth-client-registration dcr
 ```
 
-从 v1.0.2 起，插件使用专属的本机回调路径，让兼容的 Codex 版本自动选择 DCR。授权页面应跳转到 `www.canva.cn`，授权完成后浏览器会返回本机。已有有效登录时无需重新授权。
+</details>
 
-如果看到 `Internal Server Error`，请关闭报错页面，执行上面的最后一行重新登录。若当前对话仍未出现可画工具，请新开一个对话。曾配置同名 `canva-cn` 测试服务时，请确认实际加载的是本插件。
+## 试一试
 
-也可以下载 Release 附件中的 `canva-cn-codex-plugin-v*.zip`，完整解压，保留以点开头的配置目录。进入解压后的 `canva-cn` 目录，把第一行换成 `codex plugin marketplace add .`，再执行后两行。可用同一版本的 `.sha256` 文件核对 ZIP。
+新开一个 Codex 对话，复制下面这句话。第一张海报不需要准备模板或素材。
 
-通过 GitHub 安装后，可以刷新插件市场并安装新版本。
+```text
+用可画中国版做一张「旧书交换会」海报。
+周六下午两点，梧桐书店。
+用暖黄色背景和手绘书本，主标题写
+“带一本书，换一个故事”。先给我看候选稿。
+```
+
+| 想做什么 | 可以这样说 |
+| --- | --- |
+| 把大纲变成 PPT | 用可画把这份大纲做成 6 页演示文稿，每页只讲一个观点，保留所有数字。 |
+| 适配小红书 | 把这张海报做成 1080 × 1440 的小红书竖图，检查标题有没有被裁掉，保留原稿。 |
+| 审稿和修改 | 先列出这份设计里最难读的三处，再改第二页。给我看预览，等我确认再保存。 |
+| 批量做邀请函 | 用这份表格填充邀请函模板。先用第一行做样例，我确认后再处理其余行。 |
+
+## 技能一览
+
+直接说出你想做的事即可。点击技能名称可以查看具体步骤。
+
+| 任务 | 包含的技能 |
+| --- | --- |
+| 创建与导出 | [通用设计与文件管理](plugins/canva-cn/skills/canva-agent-guide/SKILL.md) · [宣传单](plugins/canva-cn/skills/canva-create-flyer/SKILL.md) · [商品广告](plugins/canva-cn/skills/canva-product-ad/SKILL.md) |
+| 社交媒体 | [系列活动](plugins/canva-cn/skills/canva-social-media-campaign/SKILL.md) · [Instagram 图文](plugins/canva-cn/skills/canva-instagram-post/SKILL.md) · [视频封面](plugins/canva-cn/skills/canva-thumbnail-maker/SKILL.md) · [多尺寸适配](plugins/canva-cn/skills/canva-resize-for-social-media/SKILL.md) |
+| 审阅与改稿 | [设计点评](plugins/canva-cn/skills/canva-design-feedback/SKILL.md) · [编辑设计](plugins/canva-cn/skills/canva-edit-design/SKILL.md) · [按评论修改](plugins/canva-cn/skills/canva-implement-feedback/SKILL.md) |
+| 品牌规范 | [检查品牌一致性](plugins/canva-cn/skills/canva-brand-check/SKILL.md) · [应用品牌样式](plugins/canva-cn/skills/canva-apply-brand/SKILL.md) |
+| 模板与数据 | [设置填充字段](plugins/canva-cn/skills/canva-template-autofill-setup/SKILL.md) · [填充模板](plugins/canva-cn/skills/canva-autofill/SKILL.md) · [批量创建](plugins/canva-cn/skills/canva-bulk-create/SKILL.md) |
+
+## 常见问题
+
+<details>
+<summary>没有看到“添加插件市场”，或安装后找不到插件</summary>
+
+可以改用[命令行或 ZIP 安装](#安装)。已添加市场后，还需要在市场中安装并启用 **可画中国版**。完成授权后新开一个对话。如果曾经手动配置过同名的 `canva-cn` 服务，请确认当前使用的是本插件。
+
+</details>
+
+<details>
+<summary>登录时出现 Internal Server Error</summary>
+
+关闭旧的报错页面，在本机终端执行下面的命令，再到新打开的可画中国版页面完成授权。
+
+```sh
+codex mcp login canva-cn --oauth-client-registration dcr
+```
+
+从 v1.0.2 起，插件使用专属的本机回调路径，让兼容的 Codex 版本自动选择 DCR。已经能正常使用时，无需重复登录。
+
+</details>
+
+<details>
+<summary>为什么生成后还需要我提供编辑链接？</summary>
+
+新建海报、演示文稿、小红书笔记或简历时，可画有时只返回候选链接和缩略图。选定方案后，在可画里打开它，把编辑链接发回原对话即可继续改稿。
+
+</details>
+
+<details>
+<summary>能直接使用本地照片吗？会覆盖我的原稿吗？</summary>
+
+请先把本地或私有素材上传到可画，再提供含该素材的设计链接。插件只能直接导入已公开的 HTTPS 素材。做商品广告时请提供真实商品图和可编辑模板。
+
+编辑有预览，确认后才保存。改尺寸会创建副本，批量填充默认生成新设计。合并或删页需要单独确认。评论和回复对协作者可见。
+
+</details>
+
+<details>
+<summary>如何更新？</summary>
+
+通过 GitHub 添加市场的用户，可以在终端执行以下命令刷新市场并更新插件。
 
 ```sh
 codex plugin marketplace upgrade canva-cn-skills
 codex plugin add canva-cn@canva-cn-skills
 ```
 
-## 可以这样用
+通过 ZIP 安装的用户，请下载[新版安装包](https://github.com/WenqiOfficial/canva-cn-codex-plugin/releases/latest)，解压到原来的本地市场目录，再执行第二行命令。
 
-- “把这份提纲做成 8 页演示文稿，先给我看候选方案。”
-- “检查这个设计里的字体、颜色和 Logo，按页列出与品牌手册不一致的地方，先别修改。”
-- “用这份 CSV 填充活动海报模板，先做第一行给我确认。”
-- “把主海报做成小红书竖图和方图，保留原稿。”
+</details>
 
-## 技能清单
+<details>
+<summary>能生成视频、抠图或直接发布吗？</summary>
 
-前四项来自上游 Codex 包。其余十一项取自 Cursor 包中可复用的同名流程，结合中国版工具重新编排。不包含依赖独立客户端的 Canva CLI 技能。
+暂不支持生成视频、自动抠图、写入品牌套件或一键发布到社交平台。可以用已有图片制作视频封面。插件只连接 `https://mcp.canva.cn/mcp`，具体可用功能和额度取决于可画账户。
 
-| 技能 | 用途 |
-| --- | --- |
-| [canva-apply-brand](plugins/canva-cn/skills/canva-apply-brand/SKILL.md) | 用已核实的字体、色值和原始标志改稿 |
-| [canva-instagram-post](plugins/canva-cn/skills/canva-instagram-post/SKILL.md) | 单图、轮播和静态限时动态 |
-| [canva-social-media-campaign](plugins/canva-cn/skills/canva-social-media-campaign/SKILL.md) | 多渠道静态活动素材和小红书系列图 |
-| [canva-thumbnail-maker](plugins/canva-cn/skills/canva-thumbnail-maker/SKILL.md) | 用真实截图和关键帧设计视频封面 |
-| [canva-agent-guide](plugins/canva-cn/skills/canva-agent-guide/SKILL.md) | 生成海报、PPT、小红书、简历，管理与导入导出设计 |
-| [canva-autofill](plugins/canva-cn/skills/canva-autofill/SKILL.md) | 填充带字段的品牌模板或已有设计 |
-| [canva-brand-check](plugins/canva-cn/skills/canva-brand-check/SKILL.md) | 只读核查品牌一致性 |
-| [canva-bulk-create](plugins/canva-cn/skills/canva-bulk-create/SKILL.md) | 先确认样例，再按表格逐行创建 |
-| [canva-create-flyer](plugins/canva-cn/skills/canva-create-flyer/SKILL.md) | 核对活动信息与纸张尺寸，制作传单 |
-| [canva-design-feedback](plugins/canva-cn/skills/canva-design-feedback/SKILL.md) | 逐页评审，给出可执行的修改建议 |
-| [canva-edit-design](plugins/canva-cn/skills/canva-edit-design/SKILL.md) | 事务内编辑，预览后保存或放弃 |
-| [canva-implement-feedback](plugins/canva-cn/skills/canva-implement-feedback/SKILL.md) | 汇总评论、落实改稿并跟踪讨论 |
-| [canva-product-ad](plugins/canva-cn/skills/canva-product-ad/SKILL.md) | 用真实商品素材及模板制作广告 |
-| [canva-resize-for-social-media](plugins/canva-cn/skills/canva-resize-for-social-media/SKILL.md) | 一份原稿生成多种画布尺寸 |
-| [canva-template-autofill-setup](plugins/canva-cn/skills/canva-template-autofill-setup/SKILL.md) | 在固定页面副本上标注文字和图片字段 |
+</details>
 
-## 中国版能力边界
+## 反馈与贡献
 
-- `generate-design` 支持 `poster`、`presentation`、`xiaohongshu`、`resume`。候选方案可能只有链接和缩略图，后续编辑有时需要用户打开并提供编辑链接。指定素材、品牌标志或精确尺寸时采用模板、编辑与改尺寸流程。
-- 编辑在预览后明确批准才保存。每次合并或删页均单独确认。批量填充默认创建副本。发评论和回复会对协作者可见。
-- 只能直接导入本来就公开的 HTTPS 素材。私有文件请先在可画中上传。没有视频生成、自动抠图、品牌套件写入或社交平台一键发布能力。
-- 参数速查表来自 2026-12-11 通过 OAuth 发现的 30 个工具，记录顶层参数名、生成类型及编辑操作。实际参数、账户权限和额度由在线服务决定。登录由本机 Codex 管理，仓库与 Actions 不需要可画账号或授权令牌。
+[报告问题](https://github.com/WenqiOfficial/canva-cn-codex-plugin/issues/new?template=bug.yml) · [建议新功能](https://github.com/WenqiOfficial/canva-cn-codex-plugin/issues/new?template=idea.yml) · [参与维护](https://github.com/WenqiOfficial/canva-cn-codex-plugin/blob/main/CONTRIBUTING.md)
 
-## 自动同步与发布
-
-[工作流](.github/workflows/sync-release.yml) 每天北京时间 **08:17** 计划运行，也可在 GitHub Actions 的默认分支手动运行。它查询 [上游最新正式 Release](https://github.com/canva-sdks/canva-skills/releases/latest)，跳过草稿和预发布。上游会重建同名的 `chatgpt-zip` 标签，因此用 **Release ID 和标签对应的提交 SHA** 共同判断更新。一天内若连续覆盖多次，只能同步检查时仍可见的最新版本。
-
-1. 只读取官方发布标签对应的 Git 文件，不执行上游脚本，不下载或重新分发 ChatGPT 上传包。
-2. 按 [技能映射](adapters/skills.mjs) 提取指定的检查清单、设计步骤和尺寸表，叠加[中国版调用流程](adapters/workflows.mjs)。每个技能保留中文步骤和部分英文原文。上游非选定章节的变化记录在来源哈希里，不会直接覆盖本地流程。
-3. 按[工具快照](adapters/cn-tools.json)生成每个技能的参数速查表，检查技能清单、选段、工具、内部引用和服务地址。遇到未知技能、关键章节更名或不支持的调用时中止，保留上一个可用版本。可画工具定义需由维护者在已授权环境中复核更新。
-4. 通过后更新 [来源锁定文件](upstream.lock.json) 和安装目录，推送到本仓库的 `main`，自动发布 ZIP 及 SHA-256。中国版从 `v1.0.0` 起独立编号，每个新的上游正式发布递增补丁号。已发布的版本不会重复发布；如果推送后发布中断，下次检查会继续尝试。
-
-GitHub 的定时任务可能排队。公开仓库长期没有活动时，GitHub 可能停用计划任务，可在 Actions 页重新启用。详见 [GitHub 定时工作流说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
-
-## 本地维护
-
-完整源码仓库需要 Git 和 Node.js 24 或更高版本。生成器只依赖 Node.js 标准库。在仓库根目录执行以下命令。
-
-```sh
-mkdir -p .cache
-curl -fsSL https://api.github.com/repos/canva-sdks/canva-skills/releases/latest -o .cache/release.json
-node scripts/sync.mjs .cache/release.json
-node scripts/sync.mjs .cache/release.json --check
-```
-
-已检出对应发布标签的官方仓库时，可以把其路径作为第二个参数。修改 `adapters/` 后重新生成，勿直接修改 `plugins/` 中的生成结果。发布 ZIP 仅含可安装插件和许可、文档、来源记录，维护脚本请从 GitHub 源码仓库获取。
-
-## 许可
-
-本项目根据 [Apache License 2.0](LICENSE) 复用并修改 Canva Skills 的部分内容，见 [NOTICE](NOTICE)。Canva 和可画的商标归各自权利人所有。
+本项目基于 [Canva Skills](https://github.com/canva-sdks/canva-skills) 的部分内容适配，每天检查上游正式发布。采用 [Apache 2.0](LICENSE) 许可，详见 [NOTICE](NOTICE)。Canva 和可画商标归各自权利人所有。

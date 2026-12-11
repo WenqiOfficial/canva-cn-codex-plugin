@@ -1,0 +1,34 @@
+name: 报告问题
+description: 安装、登录或使用可画中国版时遇到问题
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容公开可见。请隐去账号信息、设计链接、完整授权地址和令牌。
+        登录页报错时，可以先试试 [常见问题](https://github.com/WenqiOfficial/canva-cn-codex-plugin#常见问题) 中的重新登录方法。
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 在哪一步遇到问题？
+      options:
+        - 添加插件市场
+        - 安装或更新插件
+        - 登录或授权
+        - 在对话中使用可画
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 发生了什么？
+      description: 请写下你做了什么、希望看到什么，以及实际结果。若有报错，请附上脱敏后的原文。
+      placeholder: 在插件市场点击安装后，浏览器打开了登录页面，随后显示……
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 使用环境（选填）
+      placeholder: Windows 11 / Codex 桌面版 / 插件 v1.0.2
