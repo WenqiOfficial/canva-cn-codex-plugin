@@ -6,7 +6,7 @@
   "revision": "17da9055c440c804b2926a99e9dc4c2eb060fb72",
   "upstreamVersion": "17.0.5",
   "codexVersion": "1.1.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "sources": {
     "canva-agent-guide": {
       "path": "plugins/canva-cursor/skills/canva-agent-guide/SKILL.md",

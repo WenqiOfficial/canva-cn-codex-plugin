@@ -27,7 +27,8 @@ assert(release.draft === false && release.prerelease === false && Number.isSafeI
 assert(/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(tag) && release.html_url === 'https://github.com/' + upstream + '/releases/tag/' + tag);
 assert(Number.isFinite(Date.parse(published)) && (!prev || Date.parse(published) >= Date.parse(prev.publishedAt)), 'Stale or invalid release');
 const source = args[1] ? resolve(args[1]) : file('.cache/upstream.git');
-const git = (...cmd) => execFileSync('git', ['-C',source,...cmd], {encoding:'utf8', maxBuffer: 4 * 1024 * 1024});
+const gitBytes = (...cmd) => execFileSync('git', ['-C',source,...cmd], {maxBuffer: 4 * 1024 * 1024});
+const git = (...cmd) => gitBytes(...cmd).toString('utf8');
 const tagRef = 'refs/tags/' + tag;
 if (!args[1]) {
   mkdirSync(source, {recursive:true});
@@ -53,7 +54,12 @@ assert(/^\d+\.\d+\.\d+$/.test(version));
 const lock = {upstream, releaseId:id, tag, publishedAt:published, revision, upstreamVersion:upload.version, codexVersion:codex.version, version, sources:{}};
 const output = new Map();
 const description = '用可画中国版制作海报、演示文稿、小红书笔记和简历，编辑设计、检查品牌并批量填充模板。';
-const displayName = '可画中国版 · Codex 增强版';
+const displayName = '可画中国版';
+const logo = './assets/logo.png';
+const upstreamUI = upload.extensions?.['com.openai']?.interface;
+assert(upstreamUI?.logo === logo && upstreamUI.composerIcon === logo, 'Review upstream Canva icon paths');
+const icon = gitBytes('show', revision + ':plugins/canva-codex/chatgpt-upload/assets/logo.png');
+assert(icon.subarray(0,8).toString('hex') === '89504e470d0a1a0a', 'Expected the official Canva PNG');
 output.set('.agents/plugins/marketplace.json', json({
   name:'canva-cn-skills', interface:{displayName}, plugins:[{
     name:'canva-cn', source:{source:'local', path:'./'+pkg}, description,
@@ -64,7 +70,7 @@ output.set(pkg+'/.codex-plugin/plugin.json', json({
   name:'canva-cn', version, description, author:{name:'WenqiOfficial',url:'https://github.com/WenqiOfficial'},
   homepage:repository, repository, keywords:['canva','可画','中国版','design','海报','小红书','PPT','模板'],
   skills:codex.skills, mcpServers:codex.mcpServers,
-  interface:{displayName,shortDescription:'可画中国版的 15 个设计技能',longDescription:description+' 社区维护，使用可画中国版账号授权。',
+  interface:{displayName,logo,composerIcon:logo,shortDescription:'可画中国版的 15 个设计技能',longDescription:description+' 社区维护，使用可画中国版账号授权。',
     developerName:'WenqiOfficial',capabilities:['Interactive','Read','Write'],websiteURL:repository,
     defaultPrompt:['把这份提纲做成可画演示文稿','设计一套小红书笔记封面','用这份表格批量填充品牌模板']}
 }));
@@ -154,6 +160,7 @@ for (const [path, text] of output) {
   if (path.endsWith('.json')) JSON.parse(text);
 }
 output.set(lockPath,json(lock));
+output.set(pkg+'/assets/logo.png',icon);
 for (const base of ['.agents', 'plugins']) {
   if (!existsSync(file(base))) continue;
   for (const entry of readdirSync(file(base), {recursive:true,withFileTypes:true})) {
@@ -163,7 +170,7 @@ for (const base of ['.agents', 'plugins']) {
   }
 }
 for (const [path, text] of output) {
-  if (existsSync(file(path)) && read(path) === text) continue;
+  if (existsSync(file(path)) && (Buffer.isBuffer(text) ? text.equals(readFileSync(file(path))) : read(path) === text)) continue;
   assert(!check, 'Generated file is out of date: '+path);
   mkdirSync(dirname(file(path)), {recursive:true});
   writeFileSync(file(path),text);

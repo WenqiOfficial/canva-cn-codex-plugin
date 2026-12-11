@@ -1,8 +1,8 @@
-# 可画中国版 Codex 增强插件
+# 可画中国版
 
 [下载最新版本](https://github.com/WenqiOfficial/canva-cn-codex-plugin/releases/latest) · [同步记录](https://github.com/WenqiOfficial/canva-cn-codex-plugin/actions/workflows/sync-release.yml) · [上游 Canva Skills](https://github.com/canva-sdks/canva-skills)
 
-用可画中国版账号在 Codex 里做设计、改稿、检查品牌规范或批量填充模板。插件包含 **15 个技能**，只连接 `https://mcp.canva.cn/mcp`。这是 WenqiOfficial 维护的社区适配版，与 Canva 官方发布分开维护。
+用可画中国版账号在 Codex 里做设计、改稿、检查品牌规范或批量填充模板。这款社区插件包含 **15 个技能**，只连接 `https://mcp.canva.cn/mcp`。
 
 ## 安装
 

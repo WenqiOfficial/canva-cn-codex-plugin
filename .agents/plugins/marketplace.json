@@ -1,7 +1,7 @@
 {
   "name": "canva-cn-skills",
   "interface": {
-    "displayName": "可画中国版 · Codex 增强版"
+    "displayName": "可画中国版"
   },
   "plugins": [
     {
