@@ -2,6 +2,7 @@
 Community adaptation maintained by WenqiOfficial. Not affiliated with or endorsed by Canva.
 Based on Canva Skills (https://github.com/canva-sdks/canva-skills), Apache License 2.0.
 The Codex packaging, China service configuration, tool routing, permissions,
-Chinese instructions, selected skill excerpts and reference materials were
+Chinese instructions, adapted skill guides and reference materials were
 modified for this distribution. See upstream.lock.json for the original revision.
+The complete upstream source is archived separately with original file modes and content.
 Canva and 可画 are trademarks of their respective owners.

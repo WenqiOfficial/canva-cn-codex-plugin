@@ -7,81 +7,425 @@
   "upstreamVersion": "17.0.5",
   "codexVersion": "1.1.0",
   "version": "1.0.2",
+  "snapshot": {
+    "path": "upstream/snapshot.json",
+    "tree": "c5c39bb9ebdf2ad17b901ae96df153315597745c",
+    "files": 134,
+    "sha256": "4a923adbfd807050105a09da10aaea29485a6c0d2bdfda2fe4a84d53e2f30209"
+  },
+  "schemasSha256": "a609ee6fb9edc2d19cd2634b88271fce044bc0e4392caa7b5002943475833915",
   "sources": {
     "canva-agent-guide": {
       "path": "plugins/canva-cursor/skills/canva-agent-guide/SKILL.md",
       "sha256": "3221e7b60b46e5e2ef58f140feec33bc9fe5814fcca52d6804a5fef52490cf47",
-      "excerptSha256": "4aad24aff25f158a82c8c0339cdb6f626ed6a99fc33213a916c14b71dfe11ec8"
+      "guideSha256": "0edb1c3c9673a5c3f18701940162cb0c422ba3c9f0b34c5f5e24c0207396f9a6",
+      "overrides": 8,
+      "references": {},
+      "skillSha256": "96539acb13870e7df54b3d710a61c70b185507c8faefb26966532e7933981668",
+      "parametersSha256": "c8175bb974877d00ce06327fd76257bbffb212913d2493a85492b0b96cabf494"
     },
     "canva-apply-brand": {
       "path": "plugins/canva-codex/skills/canva-apply-brand/SKILL.md",
       "sha256": "86778fd53a287d79462d3ddb5bbf45e74e439d3d278186d49e4c4bdc89e584b4",
-      "excerptSha256": "379f7073951bd98dd3807f1b10b536fcd66b105d299dcb9d09a4682fd3205c24"
+      "guideSha256": "c35a94fc053f0ef3aa3723a7b6fa1359ac8c9e637adc7aee6dccef4c7fa12447",
+      "overrides": 10,
+      "references": {},
+      "skillSha256": "b1d6b61d04a5bf80c88c08e0e35b6390027ff39be2651fe6ce6064e948e30315",
+      "parametersSha256": "7234b5bae0f364d8813149ae7d74a7a11e27e7f1b1d06a7e968c88e2e27d71c7"
     },
     "canva-autofill": {
       "path": "plugins/canva-cursor/skills/canva-autofill/SKILL.md",
       "sha256": "5e4cd84024eaa81ddabfbc047c808a014c6b12b25f1aefb358bc8e1572c26c4c",
-      "excerptSha256": "1cbfd8266e4477857013f8835e6e7fa19a750c23da255503ab27f22784264368"
+      "guideSha256": "f7e4980a5e04c9ede423fe30e439be70fa96e3e5e09607ae28f73f4841dfae35",
+      "overrides": 6,
+      "references": {},
+      "skillSha256": "73efa4a8c3c0c9bf519dd95448bee542b414eba57a9c85a2acbb8c4f215780a4",
+      "parametersSha256": "1c3958c9fc679382fe7a9d9d998a9d3882b3fb145990e1fceada67da946f5518"
     },
     "canva-brand-check": {
       "path": "plugins/canva-cursor/skills/canva-brand-check/SKILL.md",
       "sha256": "0c90be629e9babd122b81d621d881a11e6a310dabca060d9dff6df60c85708d1",
-      "excerptSha256": "c5eef932b9098a27285ae550e707131489e129ee019f06ca524826d3401ed394"
+      "guideSha256": "963ae59a7138c63fb27e8824b296c8a8e24932f11239774f45e945e2f36ab400",
+      "overrides": 2,
+      "references": {},
+      "skillSha256": "a727ccc63c6eb7be1e426a6b5b0b91b0c87986d05e9268f0264e7c1478f72650",
+      "parametersSha256": "e335a8caeb5c99eff90de36e1e05bcacc965dbe85d4a6b7009458e68a7af0f39"
     },
     "canva-bulk-create": {
       "path": "plugins/canva-cursor/skills/canva-bulk-create/SKILL.md",
       "sha256": "9be4d090a04900285da2c3594e9ae34cf76d225efc758eaed23f2ea2c7a60eea",
-      "excerptSha256": "27f26e6dc971132bed2efb5983504a50e04885fd94955ae05c7aacbf9ad90fca"
+      "guideSha256": "b984e8f50498465c01ed14f51f49439ba6d57d886dbe6ad3668a958c68f2ddbf",
+      "overrides": 5,
+      "references": {},
+      "skillSha256": "d4441d2c5afb1fc369e0ee2f099ae35c8a2971e6d34bceb5e7dac9408b732349",
+      "parametersSha256": "ba4c2f816c2861238296839bfc17d2636311a99377df069980a1f0d7c91f284d"
     },
     "canva-create-flyer": {
       "path": "plugins/canva-cursor/skills/canva-create-flyer/SKILL.md",
       "sha256": "013b2f69e3aa741b1dfea595b56f3c3d3522e7cc3c3e546d381322fa71f403d9",
-      "excerptSha256": "73f14b69b712dbfdc83530adb08296f756cfda2ed652f7db0e92e1a13444fd5c"
+      "guideSha256": "2fbb7be2ec41b5d4395a46ca523e6fd7b3b86bc0ebe6c0d214ff28417fd14bf1",
+      "overrides": 10,
+      "references": {
+        "references/flyer-formats.md": {
+          "sha256": "160ebdd165b81cd08489bc8d99b1a92007b44600877c17d65757544306732539",
+          "target": "references/flyer-formats.md",
+          "adaptedSha256": "4fa7a925bac149fc8aecfa5fe3b1204659b2c25ee4910a36ad1f30c29480dd7a"
+        }
+      },
+      "skillSha256": "bde4ca27ec9b17ec85b46175112ae4ae9b4a60051bb3a6ca074939f65890fce1",
+      "parametersSha256": "41a4024715e843c8d82553e0410a7a240df0450f1a53c38d73cd4bbd3b715b70"
     },
     "canva-design-feedback": {
       "path": "plugins/canva-cursor/skills/canva-design-feedback/SKILL.md",
       "sha256": "f719907976fa0d60659bf62b461728443be123dbae8b0097ba766a86c835b07c",
-      "excerptSha256": "1b4d0b0c1228fb23d76a37477a413c65da9a0eb5e809bea5170e1ad4365f947e"
+      "guideSha256": "81e4fee0d2bd4cacd437179e72acfdd46222ddef3d27bffabd722c133fe1e065",
+      "overrides": 2,
+      "references": {},
+      "skillSha256": "337f493211ee44cd0af16f5098dc68867920d984e945df1635d7e02054a993d2",
+      "parametersSha256": "00443b1bef6e7861a476e267f1782fda9b0b23a4ecee84ca78128f3ec5eb9250"
     },
     "canva-edit-design": {
       "path": "plugins/canva-cursor/skills/canva-edit-design/SKILL.md",
       "sha256": "b3dcd4f019d0c6b79053877df030be5218fb6151ff9b51fc96ac11b4bf91a36a",
-      "excerptSha256": "5436d3bdeaea06b369a208f2012a35294f8c5443f439fc13121d4c8c07e50224"
+      "guideSha256": "1d3d74a9d14c8d3865c356cb53a39a9400a83862adbfa6503b18d543ba5c49f5",
+      "overrides": 1,
+      "references": {},
+      "skillSha256": "7a8977cd9004b85135b393267786e33fc68b876f79ba5e8237bf936ac73bde8f",
+      "parametersSha256": "f8bbffd6a27fa8ce3d74b1cb8f6e99beb9a635e3b1b59af65ec288f64c86f8f2"
     },
     "canva-implement-feedback": {
       "path": "plugins/canva-cursor/skills/canva-implement-feedback/SKILL.md",
       "sha256": "8c05e66fefce873d356666c492e854d0b2de2a3fb6ade5ec4912ef57caab1cbd",
-      "excerptSha256": "ef368f22cd7a7e72e585b0df492a8d02e7400bc0d8f815cba373af4933e94b20"
+      "guideSha256": "2dccecfdf163c1a2993e4e7a942d2ca86a992f05c6f9f91506f1002b743d9589",
+      "overrides": 6,
+      "references": {},
+      "skillSha256": "9d5d5df7e16581e19d9cb71b9057c3d006c03f97bc7fd586e26e0484b9fafe62",
+      "parametersSha256": "fc096e4f9033ad97b826729dd07623b8b56510188906d89aee41db5cad924e59"
     },
     "canva-instagram-post": {
       "path": "plugins/canva-codex/skills/canva-instagram-post/SKILL.md",
       "sha256": "95e0345286e9b4d9d924105a72c50322f7b8b767ca87ead2e6883e5e0f902e62",
-      "excerptSha256": "29881dd64cdd1d9b8a0be46606a2b2a4f4701b0c3d35d585ad9ca7bda818a257"
+      "guideSha256": "8a68870f199a2c25e6094335dd51ec9f3e3c4f2205ba91e8aaf304369619b740",
+      "overrides": 3,
+      "references": {},
+      "skillSha256": "62bf0429dac78198a262661cc1e5312b2a2f93dc8d66960ff4fcb25b05075fb7",
+      "parametersSha256": "58a5eb5b73b8a0e7b705489727e455a4bb09e2ac9224e7213646d1a8acad1e23"
     },
     "canva-product-ad": {
       "path": "plugins/canva-cursor/skills/canva-product-ad/SKILL.md",
       "sha256": "9277ab158002977186d410bceaf17f686016a03c7a883f5b3bf3e24af79a9c65",
-      "excerptSha256": "b92c45324f4316e36200a007190e3c58530c5bf41196f9b29f31b4b1c37cc5db"
+      "guideSha256": "c56c075396aef79a9808b17a4e07b226da9139dc94bceac62e27e2ff3e52e3da",
+      "overrides": 17,
+      "references": {},
+      "skillSha256": "955b97521f36fda66a4aea1c291220848508140f59f813cefce985b8d17df2bb",
+      "parametersSha256": "9051c6b4c635d50e890df04232947c61512dd5ddc2a8be1ec8dbf91b7cf16d9b"
     },
     "canva-resize-for-social-media": {
       "path": "plugins/canva-cursor/skills/canva-resize-for-social-media/SKILL.md",
       "sha256": "85c872a9577e14e5bbe54a0c5a914db24faaee7251aac809d9f56081bb9b14ea",
-      "excerptSha256": "60da236a6143e33d0c2adec452ee657662f259c6d4e4830eb7fccedb7c16dbfb"
+      "guideSha256": "0a21cdc9821c4bd47085e803b0e6c76fe11b28c084f86e6475196f43880dae33",
+      "overrides": 6,
+      "references": {
+        "references/channel-formats.md": {
+          "sha256": "827e886d6e9574618a6f4b90e2feb1f53fd346c625678b657f18cf9528b8f55f",
+          "target": "references/channel-formats.md",
+          "adaptedSha256": "be92cde767f149050ba8ebe7684e1a621cf3e0254ab204f690c20d249e97921c"
+        },
+        "references/publish-links.md": {
+          "sha256": "eec8c7a95b67ce36ee6ded7323fe0c1b5736192f33292f7f2dea5c501babf5bc",
+          "target": "references/delivery.md",
+          "adaptedSha256": "38fb078cd116edb6a4fed2ac704427ca4e3e722b49f89b89456e87307dcf22ca"
+        }
+      },
+      "skillSha256": "4f482d2bcf2d86596e79cfe7aa66b500e6e970defb6797d95d04ea9502b84828",
+      "parametersSha256": "332a2564c6a10924560eeeaf90e061ec886009ebff44e1cbba6b741a5722b40a"
     },
     "canva-social-media-campaign": {
       "path": "plugins/canva-codex/skills/canva-social-media-campaign/SKILL.md",
       "sha256": "94fd1c9608208c77d6a660bbafbc1b82b19c50dc0e9486a794391cc9f8bee1d8",
-      "excerptSha256": "74fdf4a7d810e6722cbefe6d13615a491fac69e2f2be420a7e0c4c3286d59c39"
+      "guideSha256": "8c626f42dea865c5dc22120d9f9787448f7b327565085e7f9d73b66b9ae6ad38",
+      "overrides": 14,
+      "references": {
+        "references/publish-links.md": {
+          "sha256": "908fa94025906c3a419eb5adcb488a510af063255defa100fe24f8fba5f8fca7",
+          "target": "references/delivery.md",
+          "adaptedSha256": "38fb078cd116edb6a4fed2ac704427ca4e3e722b49f89b89456e87307dcf22ca"
+        }
+      },
+      "skillSha256": "fa11b26dbe6c3e1f618f7d15ef5b35821bf781a2f239f34409ac63f12a0b9791",
+      "parametersSha256": "f99d4ae50da86fd1d7a74351ee1bc56a23a611ff048a273914e48a8df5d92252"
     },
     "canva-template-autofill-setup": {
       "path": "plugins/canva-cursor/skills/canva-template-autofill-setup/SKILL.md",
       "sha256": "e89e66b598e5f69f9eaf9df8e5f43e2ff60a79d20125098576f8a68bcc1d9d2e",
-      "excerptSha256": "679cf96401384664c1264d87691f543c85c77a9ae30db064e7d9e940132b7ad7"
+      "guideSha256": "ec9080ed79429324e3ddbe08be39dbbc2cefedc66d99b54af4b659772a848699",
+      "overrides": 11,
+      "references": {},
+      "skillSha256": "988ea0282152d51386c4037033696273e6f13a8ead0e2b91492c6209cdd9f85b",
+      "parametersSha256": "73d08a022f2d38446df882077c529f35ae15f827e2397c00f863d8a000b93566"
     },
     "canva-thumbnail-maker": {
       "path": "plugins/canva-codex/skills/canva-thumbnail-maker/SKILL.md",
       "sha256": "dc99bbda5bba8aab2a7f7d48ef1989e434125c590a65c80b0b63f16df8491a81",
-      "excerptSha256": "e9cd675ef91db13bc83384fa4791c7590b19ff9dbe4a14cf7f5f778c44247754"
+      "guideSha256": "5c887941327ffc2f88d42f45e44ce62bfbf73fff1dee1a6e92891b17be2c4bfb",
+      "overrides": 11,
+      "references": {
+        "references/publish-links.md": {
+          "sha256": "908fa94025906c3a419eb5adcb488a510af063255defa100fe24f8fba5f8fca7",
+          "target": "references/delivery.md",
+          "adaptedSha256": "38fb078cd116edb6a4fed2ac704427ca4e3e722b49f89b89456e87307dcf22ca"
+        }
+      },
+      "skillSha256": "d41e6546fb33421173ec0078801bbfa8bd5e171f4f0b661a1a1a0085124e46e8",
+      "parametersSha256": "0c53043a4786d6cf5fc87ec6f867cf928a71e74b96296418edf8a82318d610b1"
     }
+  },
+  "extensions": {
+    "canva-cn-content-check": {
+      "skillSha256": "d6f2e0ae184a93ccb26ac151426d86425c62833dea138ad29ec0c43214ba4bc2",
+      "parametersSha256": "8f4e5afe198474e6365b6e1604335afcefb523065dac1fc53533cf5cd9f9eea8"
+    },
+    "canva-cn-native-design": {
+      "skillSha256": "2eb8891ffea26499e1f7e481c7767fcd4272c40f715200ed16e1dccdfdda0f00",
+      "parametersSha256": "4bb82b65640490d5c2a240a17e9599db1b383f08a1148cce919540b67e587193"
+    },
+    "canva-cn-template-manager": {
+      "skillSha256": "c4e99e34eb69e9f2ff6f57733c0c96c416af40d9d3e512a0f86fb992c171d16f",
+      "parametersSha256": "1ae4b498cff0b8a1a95072d46864aefd219c5ad2483c1d6a5c9b82af3ace3b47"
+    },
+    "canva-cn-vector-illustration": {
+      "skillSha256": "82a894c77fb211eb277883c14d5a9089876dc9ef87ee7ff557783d9aac974266",
+      "parametersSha256": "1cdf96d8fd68247a6494cd95b7fd50809d77a1fb487b2f58b4591dd583bf2b26"
+    }
+  },
+  "inventory": {
+    "canva-codex": [
+      "canva-apply-brand",
+      "canva-instagram-post",
+      "canva-social-media-campaign",
+      "canva-thumbnail-maker"
+    ],
+    "canva-cursor": [
+      "canva-agent-guide",
+      "canva-autofill",
+      "canva-brand-check",
+      "canva-bulk-create",
+      "canva-cli",
+      "canva-create-flyer",
+      "canva-design-feedback",
+      "canva-edit-design",
+      "canva-implement-feedback",
+      "canva-instagram-post",
+      "canva-product-ad",
+      "canva-resize-for-social-media",
+      "canva-social-media-campaign",
+      "canva-template-autofill-setup",
+      "canva-thumbnail-maker"
+    ],
+    "canva": [
+      "canva-agent-guide",
+      "canva-autofill",
+      "canva-brand-check",
+      "canva-bulk-create",
+      "canva-cli",
+      "canva-create-flyer",
+      "canva-design-feedback",
+      "canva-edit-design",
+      "canva-implement-feedback",
+      "canva-instagram-post",
+      "canva-product-ad",
+      "canva-resize-for-social-media",
+      "canva-social-media-campaign",
+      "canva-template-autofill-setup",
+      "canva-thumbnail-maker"
+    ],
+    "canva-antigravity": [
+      "canva-agent-guide",
+      "canva-autofill",
+      "canva-brand-check",
+      "canva-bulk-create",
+      "canva-cli",
+      "canva-create-flyer",
+      "canva-design-feedback",
+      "canva-edit-design",
+      "canva-implement-feedback",
+      "canva-instagram-post",
+      "canva-product-ad",
+      "canva-resize-for-social-media",
+      "canva-social-media-campaign",
+      "canva-template-autofill-setup",
+      "canva-thumbnail-maker"
+    ]
+  },
+  "inactive": [
+    "plugins/canva/inactive-skills/branded-presentation/SKILL.md",
+    "plugins/canva/inactive-skills/classroom-helper/SKILL.md",
+    "plugins/canva/inactive-skills/design-translation/SKILL.md",
+    "plugins/canva/inactive-skills/generate-deck/SKILL.md",
+    "plugins/canva/inactive-skills/presentation-time-fitting/SKILL.md"
+  ],
+  "archiveOnly": {
+    "canva-cli": "Requires the separate Canva CLI and a different authentication flow."
+  },
+  "changes": {
+    "version": "1.0.2",
+    "from": "17da9055c440c804b2926a99e9dc4c2eb060fb72",
+    "files": [
+      ".agents/plugins/README.md",
+      ".agents/plugins/marketplace.json",
+      ".antigravity-plugin/README.md",
+      ".antigravity-plugin/marketplace.json",
+      ".claude-plugin/README.md",
+      ".claude-plugin/marketplace.json",
+      ".cursor-plugin/README.md",
+      ".cursor-plugin/marketplace.json",
+      ".cursor/README.md",
+      ".cursor/mcp.json",
+      ".cursor/skills",
+      ".github/workflows/chatgpt-zip.yml",
+      ".github/workflows/check-packages.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "LICENSE",
+      "README.md",
+      "package.json",
+      "plugins/canva-antigravity/assets/logo-canva.svg",
+      "plugins/canva-antigravity/mcp.json",
+      "plugins/canva-antigravity/mcp_config.json",
+      "plugins/canva-antigravity/plugin.json",
+      "plugins/canva-antigravity/skills/canva-agent-guide/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-autofill/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-brand-check/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-bulk-create/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-cli/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-create-flyer/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-create-flyer/references/flyer-formats.md",
+      "plugins/canva-antigravity/skills/canva-design-feedback/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-edit-design/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-implement-feedback/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-instagram-post/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-instagram-post/references/publish-links.md",
+      "plugins/canva-antigravity/skills/canva-product-ad/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-resize-for-social-media/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-resize-for-social-media/references/channel-formats.md",
+      "plugins/canva-antigravity/skills/canva-resize-for-social-media/references/publish-links.md",
+      "plugins/canva-antigravity/skills/canva-social-media-campaign/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-social-media-campaign/references/narrative-video.md",
+      "plugins/canva-antigravity/skills/canva-social-media-campaign/references/publish-links.md",
+      "plugins/canva-antigravity/skills/canva-template-autofill-setup/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-thumbnail-maker/SKILL.md",
+      "plugins/canva-antigravity/skills/canva-thumbnail-maker/references/publish-links.md",
+      "plugins/canva-codex/.codex-plugin/plugin.json",
+      "plugins/canva-codex/.mcp.json",
+      "plugins/canva-codex/chatgpt-upload/assets/logo.png",
+      "plugins/canva-codex/chatgpt-upload/mcp.json",
+      "plugins/canva-codex/chatgpt-upload/plugin.json",
+      "plugins/canva-codex/skills/canva-apply-brand/SKILL.md",
+      "plugins/canva-codex/skills/canva-instagram-post/SKILL.md",
+      "plugins/canva-codex/skills/canva-social-media-campaign/SKILL.md",
+      "plugins/canva-codex/skills/canva-social-media-campaign/references/publish-links.md",
+      "plugins/canva-codex/skills/canva-thumbnail-maker/SKILL.md",
+      "plugins/canva-codex/skills/canva-thumbnail-maker/references/publish-links.md",
+      "plugins/canva-cursor/.cursor-plugin/plugin.json",
+      "plugins/canva-cursor/.cursor/README.md",
+      "plugins/canva-cursor/.cursor/mcp.json",
+      "plugins/canva-cursor/.cursor/skills",
+      "plugins/canva-cursor/.mcp.json",
+      "plugins/canva-cursor/skills/canva-agent-guide/SKILL.md",
+      "plugins/canva-cursor/skills/canva-autofill/SKILL.md",
+      "plugins/canva-cursor/skills/canva-brand-check/SKILL.md",
+      "plugins/canva-cursor/skills/canva-bulk-create/SKILL.md",
+      "plugins/canva-cursor/skills/canva-cli/SKILL.md",
+      "plugins/canva-cursor/skills/canva-create-flyer/SKILL.md",
+      "plugins/canva-cursor/skills/canva-create-flyer/references/flyer-formats.md",
+      "plugins/canva-cursor/skills/canva-design-feedback/SKILL.md",
+      "plugins/canva-cursor/skills/canva-edit-design/SKILL.md",
+      "plugins/canva-cursor/skills/canva-implement-feedback/SKILL.md",
+      "plugins/canva-cursor/skills/canva-instagram-post/SKILL.md",
+      "plugins/canva-cursor/skills/canva-instagram-post/references/publish-links.md",
+      "plugins/canva-cursor/skills/canva-product-ad/SKILL.md",
+      "plugins/canva-cursor/skills/canva-resize-for-social-media/SKILL.md",
+      "plugins/canva-cursor/skills/canva-resize-for-social-media/references/channel-formats.md",
+      "plugins/canva-cursor/skills/canva-resize-for-social-media/references/publish-links.md",
+      "plugins/canva-cursor/skills/canva-social-media-campaign/SKILL.md",
+      "plugins/canva-cursor/skills/canva-social-media-campaign/references/publish-links.md",
+      "plugins/canva-cursor/skills/canva-template-autofill-setup/SKILL.md",
+      "plugins/canva-cursor/skills/canva-thumbnail-maker/SKILL.md",
+      "plugins/canva-cursor/skills/canva-thumbnail-maker/references/publish-links.md",
+      "plugins/canva/.claude-plugin/plugin.json",
+      "plugins/canva/.mcp.json",
+      "plugins/canva/README.md",
+      "plugins/canva/assets/logo-canva.svg",
+      "plugins/canva/inactive-skills/branded-presentation/SKILL.md",
+      "plugins/canva/inactive-skills/classroom-helper/SKILL.md",
+      "plugins/canva/inactive-skills/design-translation/SKILL.md",
+      "plugins/canva/inactive-skills/generate-deck/SKILL.md",
+      "plugins/canva/inactive-skills/presentation-time-fitting/SKILL.md",
+      "plugins/canva/mcp_config.json",
+      "plugins/canva/plugin.json",
+      "plugins/canva/skills/canva-agent-guide/SKILL.md",
+      "plugins/canva/skills/canva-autofill/SKILL.md",
+      "plugins/canva/skills/canva-brand-check/SKILL.md",
+      "plugins/canva/skills/canva-bulk-create/SKILL.md",
+      "plugins/canva/skills/canva-cli/SKILL.md",
+      "plugins/canva/skills/canva-create-flyer/SKILL.md",
+      "plugins/canva/skills/canva-create-flyer/references/flyer-formats.md",
+      "plugins/canva/skills/canva-design-feedback/SKILL.md",
+      "plugins/canva/skills/canva-edit-design/SKILL.md",
+      "plugins/canva/skills/canva-implement-feedback/SKILL.md",
+      "plugins/canva/skills/canva-instagram-post/SKILL.md",
+      "plugins/canva/skills/canva-instagram-post/references/publish-links.md",
+      "plugins/canva/skills/canva-product-ad/SKILL.md",
+      "plugins/canva/skills/canva-resize-for-social-media/SKILL.md",
+      "plugins/canva/skills/canva-resize-for-social-media/references/channel-formats.md",
+      "plugins/canva/skills/canva-resize-for-social-media/references/publish-links.md",
+      "plugins/canva/skills/canva-social-media-campaign/SKILL.md",
+      "plugins/canva/skills/canva-social-media-campaign/references/publish-links.md",
+      "plugins/canva/skills/canva-template-autofill-setup/SKILL.md",
+      "plugins/canva/skills/canva-thumbnail-maker/SKILL.md",
+      "plugins/canva/skills/canva-thumbnail-maker/references/publish-links.md",
+      "scripts/build-zips.sh",
+      "scripts/chatgpt-zip.sh",
+      "scripts/check-packages.ts",
+      "scripts/compare-skills.ts",
+      "scripts/packages.ts",
+      "scripts/publish-dry-run.ts",
+      "scripts/sync-skills.ts",
+      "skill-drift.json",
+      "test/chatgpt-zip.test.ts",
+      "test/check-packages.test.ts",
+      "test/compare-skills.test.ts",
+      "test/compat.test.ts",
+      "test/git-http-server.ts",
+      "test/github-reporter.ts",
+      "test/install.test.ts",
+      "test/marketplaces.test.ts",
+      "test/skill-references.test.ts",
+      "test/sync-skills.test.ts",
+      "test/test-repo.ts",
+      "tsconfig.json"
+    ],
+    "skills": [
+      "canva-agent-guide",
+      "canva-apply-brand",
+      "canva-autofill",
+      "canva-brand-check",
+      "canva-bulk-create",
+      "canva-cn-content-check",
+      "canva-cn-native-design",
+      "canva-cn-template-manager",
+      "canva-cn-vector-illustration",
+      "canva-create-flyer",
+      "canva-design-feedback",
+      "canva-edit-design",
+      "canva-implement-feedback",
+      "canva-instagram-post",
+      "canva-product-ad",
+      "canva-resize-for-social-media",
+      "canva-social-media-campaign",
+      "canva-template-autofill-setup",
+      "canva-thumbnail-maker"
+    ]
   }
 }

@@ -1,4 +1,4 @@
-<!-- Adapted from Canva Skills by WenqiOfficial for Canva China. -->
+<!-- Adapted from Canva Skills (Apache-2.0) for Canva China. -->
 # Channel Formats
 
 **Last verified:** 2026-11-02

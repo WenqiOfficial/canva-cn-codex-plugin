@@ -5,6 +5,7 @@
 | 工具 | 必填字段 | 可选或按条件填写 |
 | --- | --- | --- |
 | `comment-on-design` | `design_id`、`message_plaintext` | — |
+| `get-design-pages` | `design_id` | `offset`、`limit` |
 | `read-design` | `design_id` | `open_transaction`、`transaction_id`、`filter` |
 | `resolve-shortlink` | `shortlink_id` | — |
 | `search-designs` | — | `query`、`ownership`、`sort_by`、`design_types`、`limit`、`continuation` |

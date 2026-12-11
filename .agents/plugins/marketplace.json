@@ -10,7 +10,7 @@
         "source": "local",
         "path": "./plugins/canva-cn"
       },
-      "description": "用可画中国版制作海报、演示文稿、小红书笔记和简历，编辑设计、检查品牌并批量填充模板。",
+      "description": "用可画中国版制作海报、演示文稿、小红书笔记和简历，复用母版、绘制矢量插画、校对内容并批量填充模板。",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
