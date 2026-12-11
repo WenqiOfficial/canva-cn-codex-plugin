@@ -6,7 +6,7 @@
   "revision": "17da9055c440c804b2926a99e9dc4c2eb060fb72",
   "upstreamVersion": "17.0.5",
   "codexVersion": "1.1.0",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "snapshot": {
     "path": "upstream/snapshot.json",
     "tree": "c5c39bb9ebdf2ad17b901ae96df153315597745c",
@@ -268,7 +268,7 @@
     "canva-cli": "Requires the separate Canva CLI and a different authentication flow."
   },
   "changes": {
-    "version": "1.0.2",
+    "version": "1.1.0",
     "from": "17da9055c440c804b2926a99e9dc4c2eb060fb72",
     "files": [
       ".agents/plugins/README.md",
