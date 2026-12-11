@@ -2,7 +2,10 @@
   "mcpServers": {
     "canva-cn": {
       "type": "http",
-      "url": "https://mcp.canva.cn/mcp"
+      "url": "https://mcp.canva.cn/mcp",
+      "oauth": {
+        "callbackUrl": "http://127.0.0.1/canva-cn/callback"
+      }
     }
   }
 }

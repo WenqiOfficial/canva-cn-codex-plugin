@@ -74,7 +74,10 @@ output.set(pkg+'/.codex-plugin/plugin.json', json({
     developerName:'WenqiOfficial',capabilities:['Interactive','Read','Write'],websiteURL:repository,
     defaultPrompt:['把这份提纲做成可画演示文稿','设计一套小红书笔记封面','用这份表格批量填充品牌模板']}
 }));
-output.set(pkg+'/.mcp.json', json({mcpServers:{'canva-cn':{type:mcp.type,url:config.endpoint}}}));
+// A plugin-specific loopback path makes Codex auto-select DCR. Canva CN advertises
+// CIMD but its authorization endpoint returns HTTP 500 for the Codex metadata URL.
+const oauth = {callbackUrl:'http://127.0.0.1/canva-cn/callback'};
+output.set(pkg+'/.mcp.json', json({mcpServers:{'canva-cn':{type:mcp.type,url:config.endpoint,oauth}}}));
 
 // Read tracked blobs at the release commit only. Never execute, install or check out upstream code.
 function directories(host) {

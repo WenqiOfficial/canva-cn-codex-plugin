@@ -6,7 +6,7 @@
 
 ## 安装
 
-在支持插件和 DCR 登录的 Codex CLI 中执行以下命令。浏览器打开后，使用可画中国版账号完成授权。
+在支持插件和 DCR 登录的 Codex CLI 中执行以下命令。若安装时已在浏览器完成授权，可跳过最后一行。
 
 ```sh
 codex plugin marketplace add WenqiOfficial/canva-cn-codex-plugin
@@ -14,7 +14,9 @@ codex plugin add canva-cn@canva-cn-skills
 codex mcp login canva-cn --oauth-client-registration dcr
 ```
 
-如果安装时自动打开的授权页面显示 `Internal Server Error`，请执行上面最后一行，用 DCR 重新发起授权。授权成功后新开一个 Codex 对话。如果以前接入过同名的 `canva-cn` 测试服务，请先确认当前使用的服务来自本插件。
+从 v1.0.2 起，插件使用专属的本机回调路径，让兼容的 Codex 版本自动选择 DCR。授权页面应跳转到 `www.canva.cn`，授权完成后浏览器会返回本机。已有有效登录时无需重新授权。
+
+如果看到 `Internal Server Error`，请关闭报错页面，执行上面的最后一行重新登录。若当前对话仍未出现可画工具，请新开一个对话。曾配置同名 `canva-cn` 测试服务时，请确认实际加载的是本插件。
 
 也可以下载 Release 附件中的 `canva-cn-codex-plugin-v*.zip`，完整解压，保留以点开头的配置目录。进入解压后的 `canva-cn` 目录，把第一行换成 `codex plugin marketplace add .`，再执行后两行。可用同一版本的 `.sha256` 文件核对 ZIP。
 

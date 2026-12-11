@@ -75,7 +75,9 @@ jobs:
             .agents/plugins/marketplace.json plugins/canva-cn README.md LICENSE NOTICE upstream.lock.json
           unzip -tq "$zip"
           test "$(unzip -Z1 "$zip" | grep -c '/SKILL.md$')" -eq 15
-          unzip -p "$zip" canva-cn/plugins/canva-cn/.mcp.json | jq -e '.mcpServers["canva-cn"].url == "https://mcp.canva.cn/mcp"'
+          unzip -p "$zip" canva-cn/plugins/canva-cn/.mcp.json | jq -e '
+            .mcpServers["canva-cn"] |
+            .url == "https://mcp.canva.cn/mcp" and .oauth.callbackUrl == "http://127.0.0.1/canva-cn/callback"'
           sha256sum "$zip" > "$zip.sha256"
           git push origin HEAD:refs/heads/main
           echo "TARGET=$sha" >> "$GITHUB_ENV"
