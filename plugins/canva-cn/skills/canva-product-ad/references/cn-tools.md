@@ -13,6 +13,7 @@
 | `get-brand-template-dataset` | `template_id` | — |
 | `get-design-dataset` | `design_id` | — |
 | `get-export-formats` | `design_id` | — |
+| `list-brand-kits` | — | `continuation`、`limit`、`resolve_icon_thumbnails` |
 | `read-design` | `design_id` | `open_transaction`、`transaction_id`、`filter` |
 | `resize-design` | `design_id`、`design_type` | — |
 | `resolve-shortlink` | `shortlink_id` | — |

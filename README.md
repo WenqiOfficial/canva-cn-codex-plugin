@@ -5,13 +5,13 @@
 <h1 align="center">可画中国版</h1>
 
 <p align="center">
-  在 Codex 里用中文做海报、PPT、小红书和简历，也能改稿、套用模板和批量生成。<br>
+  在 Codex 里用中文做海报、PPT、小红书和简历，也能用旧稿重新排版、画插图和批量填充模板。<br>
   <sub>社区维护的 Codex 插件 · 使用 canva.cn 账号登录</sub>
 </p>
 
 <p align="center">
   <a href="https://github.com/WenqiOfficial/canva-cn-codex-plugin/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/WenqiOfficial/canva-cn-codex-plugin?style=flat&amp;label=release&amp;color=6956E8"></a>
-  <a href="#技能一览"><img alt="15 个 Codex 技能" src="https://img.shields.io/badge/Codex-15%20skills-008F99?style=flat"></a>
+  <a href="#技能一览"><img alt="19 个 Codex 技能" src="https://img.shields.io/badge/Codex-19%20skills-008F99?style=flat"></a>
   <a href="https://github.com/WenqiOfficial/canva-cn-codex-plugin/actions/workflows/sync-release.yml"><img alt="上游同步状态" src="https://img.shields.io/github/actions/workflow/status/WenqiOfficial/canva-cn-codex-plugin/sync-release.yml?branch=main&amp;label=sync&amp;style=flat"></a>
 </p>
 
@@ -88,12 +88,24 @@ codex mcp login canva-cn --oauth-client-registration dcr
 | 审稿和修改 | 先列出这份设计里最难读的三处，再改第二页。给我看预览，等我确认再保存。 |
 | 批量做邀请函 | 用这份表格填充邀请函模板。先用第一行做样例，我确认后再处理其余行。 |
 
+### 不打开浏览器，用旧稿做新海报
+
+已有可编辑设计时，可以让可画直接复制母版、重排文字和图形。把下面的稿名换成你自己的。
+
+```text
+用「旧书交换会」做母版，保留原稿，全程不打开浏览器。
+复制后改成「蓝桉萤火夜读会」海报，尺寸 1080 × 1440。
+用可编辑的矢量图形画蓝桉叶和萤火虫，清除旧活动信息。
+先校对并给我看预览，等我确认保存后导出 PNG 和 PDF。
+```
+
 ## 技能一览
 
 直接说出你想做的事即可。点击技能名称可以查看具体步骤。
 
 | 任务 | 包含的技能 |
 | --- | --- |
+| 中国版增强 | [母版重排](plugins/canva-cn/skills/canva-cn-native-design/SKILL.md) · [矢量插画](plugins/canva-cn/skills/canva-cn-vector-illustration/SKILL.md) · [母版管理](plugins/canva-cn/skills/canva-cn-template-manager/SKILL.md) · [内容校对](plugins/canva-cn/skills/canva-cn-content-check/SKILL.md) |
 | 创建与导出 | [通用设计与文件管理](plugins/canva-cn/skills/canva-agent-guide/SKILL.md) · [宣传单](plugins/canva-cn/skills/canva-create-flyer/SKILL.md) · [商品广告](plugins/canva-cn/skills/canva-product-ad/SKILL.md) |
 | 社交媒体 | [系列活动](plugins/canva-cn/skills/canva-social-media-campaign/SKILL.md) · [Instagram 图文](plugins/canva-cn/skills/canva-instagram-post/SKILL.md) · [视频封面](plugins/canva-cn/skills/canva-thumbnail-maker/SKILL.md) · [多尺寸适配](plugins/canva-cn/skills/canva-resize-for-social-media/SKILL.md) |
 | 审阅与改稿 | [设计点评](plugins/canva-cn/skills/canva-design-feedback/SKILL.md) · [编辑设计](plugins/canva-cn/skills/canva-edit-design/SKILL.md) · [按评论修改](plugins/canva-cn/skills/canva-implement-feedback/SKILL.md) |
@@ -125,7 +137,9 @@ codex mcp login canva-cn --oauth-client-registration dcr
 <details>
 <summary>为什么生成后还需要我提供编辑链接？</summary>
 
-新建海报、演示文稿、小红书笔记或简历时，可画有时只返回候选链接和缩略图。选定方案后，在可画里打开它，把编辑链接发回原对话即可继续改稿。
+AI 生成时，可画可能只返回候选链接和缩略图。插件会先检查有没有可读取的设计 ID。仍然没有时，若想继续编辑那张候选稿，需要在可画里打开它并提供编辑链接。
+
+已有可编辑母版时，可以直接用纯 MCP 完成复制、排版、预览、保存和导出，无需打开网页。首次账号授权仍需登录。
 
 </details>
 
@@ -159,8 +173,16 @@ codex plugin add canva-cn@canva-cn-skills
 
 </details>
 
+## 官方更新怎么同步
+
+每天北京时间 **08:17** 检查 [Canva Skills 正式发布](https://github.com/canva-sdks/canva-skills/releases/latest)。仓库保存该提交的完整源码，插件加载 15 个官方适配技能和 4 个中国版增强技能。官方设计指南保留可复用的英文原文，中国版操作步骤和差异说明使用中文。
+
+兼容更新通过检查后自动发布。新增工具、授权和保存流程等敏感变化会转入审查，现有版本保持可用。每个版本分别提供插件安装包和官方源码包，安装只需下载名称以 `canva-cn-codex-plugin-` 开头的 ZIP。
+
+[查看同步记录](https://github.com/WenqiOfficial/canva-cn-codex-plugin/actions/workflows/sync-release.yml) · [查看本版来源与变更](upstream.lock.json)
+
 ## 反馈与贡献
 
 [报告问题](https://github.com/WenqiOfficial/canva-cn-codex-plugin/issues/new?template=bug.yml) · [建议新功能](https://github.com/WenqiOfficial/canva-cn-codex-plugin/issues/new?template=idea.yml) · [参与维护](https://github.com/WenqiOfficial/canva-cn-codex-plugin/blob/main/CONTRIBUTING.md)
 
-本项目基于 [Canva Skills](https://github.com/canva-sdks/canva-skills) 的部分内容适配，每天检查上游正式发布。采用 [Apache 2.0](LICENSE) 许可，详见 [NOTICE](NOTICE)。Canva 和可画商标归各自权利人所有。
+本项目基于 [Canva Skills](https://github.com/canva-sdks/canva-skills) 适配，独立维护中国版增强功能。采用 [Apache 2.0](LICENSE) 许可，详见 [NOTICE](NOTICE)。Canva 和可画商标归各自权利人所有。

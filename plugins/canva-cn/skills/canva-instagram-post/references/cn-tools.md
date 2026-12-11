@@ -4,12 +4,15 @@
 
 | 工具 | 必填字段 | 可选或按条件填写 |
 | --- | --- | --- |
+| `autofill-design` | `data` | `brand_template_id`、`design_id`、`update_in_place`、`title` |
 | `copy-design` | `design_id` | `page_numbers` |
 | `create-design-from-brand-template` | `brand_template_id` | `page_numbers` |
 | `edit-design` | `transaction_id` | `page_index`、`operations`、`finalize`、`is_responsive`、`is_empty`、`is_editable` |
 | `export-design` | `design_id`、`format` | — |
 | `generate-design` | `query`、`design_type` | `template_ids` |
 | `get-assets` | `asset_ids` | — |
+| `get-brand-template-dataset` | `template_id` | — |
+| `get-design-dataset` | `design_id` | — |
 | `get-design-pages` | `design_id` | `offset`、`limit` |
 | `get-export-formats` | `design_id` | — |
 | `list-brand-kits` | — | `continuation`、`limit`、`resolve_icon_thumbnails` |

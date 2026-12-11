@@ -1,5 +1,8 @@
-<!-- Adapted from Canva Skills by WenqiOfficial for Canva China. -->
+<!-- Adapted from Canva Skills (Apache-2.0) for Canva China. -->
 # Flyer formats
+
+**Last verified:** 2026-11-25
+**尺寸依据**　以 ISO 216、ANSI 纸张标准和中国版 `resize-design` 的实时定义为准。工具或纸张规范变化时重新核实。
 
 ## Choosing a size
 
@@ -11,6 +14,10 @@
 | "Small flyer", "handout", "leaflet to drop in letterboxes" | A5, or Half Letter in the United States or Canada |
 | "Rack card", "DL", "fits in an envelope" | DL |
 | Screen only (email, chat, website) | A4 or US Letter portrait, unless they name a pixel size |
+
+## 中国版指定尺寸
+
+生成候选时不能传入精确像素。读取可编辑设计后用 `resize-design` 根据下表新建指定尺寸的副本，复核标题、行动提示和地址有无遮挡。
 
 ## Paper sizes
 

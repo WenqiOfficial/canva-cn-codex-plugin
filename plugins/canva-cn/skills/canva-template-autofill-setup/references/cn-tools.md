@@ -4,6 +4,7 @@
 
 | 工具 | 必填字段 | 可选或按条件填写 |
 | --- | --- | --- |
+| `autofill-design` | `data` | `brand_template_id`、`design_id`、`update_in_place`、`title` |
 | `copy-design` | `design_id` | `page_numbers` |
 | `create-design-from-brand-template` | `brand_template_id` | `page_numbers` |
 | `edit-design` | `transaction_id` | `page_index`、`operations`、`finalize`、`is_responsive`、`is_empty`、`is_editable` |

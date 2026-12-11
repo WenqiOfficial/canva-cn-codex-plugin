@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '17 0 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/releases/*.md']
 
 permissions:
   contents: read
@@ -18,6 +21,7 @@ jobs:
     timeout-minutes: 12
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,16 +39,42 @@ jobs:
           gh api repos/canva-sdks/canva-skills/releases/latest > "$RUNNER_TEMP/release.json"
           jq -e '.draft == false and .prerelease == false' "$RUNNER_TEMP/release.json" >/dev/null
 
-      - name: 从发布标签生成并检查 15 个中国版技能
+      - name: 生成全量快照和中国版插件
+        id: generate
+        continue-on-error: true
         run: |
           set -euo pipefail
-          node scripts/sync.mjs "$RUNNER_TEMP/release.json"
-          git add -- .agents/plugins/marketplace.json plugins/canva-cn upstream.lock.json
+          node scripts/sync.mjs "$RUNNER_TEMP/release.json" --candidate
+          node scripts/sync.mjs "$RUNNER_TEMP/release.json" --check
+          git add -- .agents/plugins/marketplace.json plugins/canva-cn upstream.lock.json upstream/snapshot.json
           git diff --cached --check
-          echo "VERSION=$(jq -r .version upstream.lock.json)" >> "$GITHUB_ENV"
-          echo "SOURCE_SHA=$(jq -r .revision upstream.lock.json)" >> "$GITHUB_ENV"
-          echo "SOURCE_VERSION=$(jq -r .upstreamVersion upstream.lock.json)" >> "$GITHUB_ENV"
-          echo "SOURCE_ID=$(jq -r .releaseId upstream.lock.json)" >> "$GITHUB_ENV"
+          jq -r '"VERSION=\(.version)\nSOURCE_SHA=\(.revision)\nSOURCE_VERSION=\(.upstreamVersion)\nSOURCE_ID=\(.releaseId)"' upstream.lock.json >> "$GITHUB_ENV"
+
+      - name: 对需要适配的更新保留快照并请求审查
+        if: steps.generate.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_PR_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          test -f .cache/candidate.json || { echo '无法取得完整的上游提交，请查看生成日志。' >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          sha=$(jq -er '.revision | select(test("^[a-f0-9]{40}$"))' .cache/candidate.json)
+          branch="review/upstream-$sha"
+          link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+          echo "上游提交 [$sha](https://github.com/canva-sdks/canva-skills/tree/$sha) 需要检查。稳定版保持不变。[查看待审查分支]($link)" >> "$GITHUB_STEP_SUMMARY"
+          if ! git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            mkdir -p upstream
+            cp .cache/candidate.json upstream/pending.json
+            git add -- upstream/pending.json
+            git commit --only -m "Review upstream Canva Skills $sha" -- upstream/pending.json
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          if [ -z "$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')" ]; then
+            gh pr create --draft --base main --head "$branch" --title "检查 Canva Skills 更新 ${sha:0:12}" \
+              --body "待审快照仅用于比较。请查看 [生成日志]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)，按 CONTRIBUTING.md 修订映射并重新生成。请勿直接合并待审文件。"
+          fi
+          exit 1
 
       - name: 判断是否需要发布
         id: publish
@@ -53,14 +83,14 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "v$VERSION" --json isDraft,isPrerelease --jq '.isDraft == false and .isPrerelease == false' | grep -qx true; then
-            git diff --cached --quiet || { echo '已发布版本产生差异，请核对适配规则并升级中国版版本号。'; exit 1; }
+            git diff --cached --quiet || { echo '已发布版本产生差异，请核对适配规则和中国版版本号。'; exit 1; }
             echo "中国版 v$VERSION 已发布。上游 Release $SOURCE_ID，提交 $SOURCE_SHA。" >> "$GITHUB_STEP_SUMMARY"
             echo 'needed=false' >> "$GITHUB_OUTPUT"
           else
             echo 'needed=true' >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 打包、校验并同步到 main
+      - name: 分别打包并检查插件和官方源码
         if: steps.publish.outputs.needed == 'true'
         run: |
           set -euo pipefail
@@ -71,31 +101,41 @@ jobs:
           fi
           sha=$(git rev-parse HEAD)
           zip="canva-cn-codex-plugin-v$VERSION.zip"
+          src="canva-skills-upstream-$SOURCE_SHA.zip"
           git archive --format=zip --prefix=canva-cn/ -o "$zip" "$sha" -- \
             .agents/plugins/marketplace.json plugins/canva-cn README.md LICENSE NOTICE upstream.lock.json
+          git -C .cache/upstream.git -c core.autocrlf=false archive --format=zip --prefix=canva-skills/ -o "$GITHUB_WORKSPACE/$src" "$SOURCE_SHA"
           unzip -tq "$zip"
-          test "$(unzip -Z1 "$zip" | grep -c '/SKILL.md$')" -eq 15
+          unzip -tq "$src"
+          test "$(unzip -Z1 "$src" | grep -vc '/$')" -eq "$(jq '.snapshot.files' upstream.lock.json)"
+          test "$(unzip -Z1 "$zip" | grep -c '/SKILL.md$')" -eq "$(jq '(.sources | length) + (.extensions | length)' upstream.lock.json)"
           unzip -p "$zip" canva-cn/plugins/canva-cn/.mcp.json | jq -e '
             .mcpServers["canva-cn"] |
             .url == "https://mcp.canva.cn/mcp" and .oauth.callbackUrl == "http://127.0.0.1/canva-cn/callback"'
           sha256sum "$zip" > "$zip.sha256"
+          sha256sum "$src" > "$src.sha256"
           git push origin HEAD:refs/heads/main
-          echo "TARGET=$sha" >> "$GITHUB_ENV"
-          echo "ZIP=$zip" >> "$GITHUB_ENV"
+          printf 'TARGET=%s\nZIP=%s\nSRC=%s\n' "$sha" "$zip" "$src" >> "$GITHUB_ENV"
 
-      - name: 发布独立版本和 SHA-256 校验文件
+      - name: 发布中国版与对应源码
         if: steps.publish.outputs.needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           {
-            echo "基于 [Canva Skills $SOURCE_VERSION](https://github.com/canva-sdks/canva-skills/tree/$SOURCE_SHA) 适配，官方 Release ID 为 $SOURCE_ID。"
+            echo "安装请下载 **$ZIP**。另一个 ZIP 是国际版完整源码，仅供核对。"
             echo
-            echo '包含 15 个 Codex 技能、可画中国版 MCP 配置和工具参数速查表。社区维护，使用 canva.cn 账号授权。'
+            if [ -f ".github/releases/v$VERSION.md" ]; then
+              cat ".github/releases/v$VERSION.md"
+              echo
+            fi
+            jq -r '"本版包含 \(.sources|length) 个适配技能和 \(.extensions|length) 个中国版增强技能。上游源码共 \(.snapshot.files) 个文件，本次变化 \(.changes.files|length) 个。", "", "涉及的技能", "", (.changes.skills[] | "- " + .), (if .changes.skills == [] then "- 技能内容未变" else empty end)' upstream.lock.json
             echo
-            echo "下载 ZIP 后先解压，按 [安装说明]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TARGET/README.md#安装) 添加插件市场。"
+            echo "对应 [Canva Skills 提交](https://github.com/canva-sdks/canva-skills/tree/$SOURCE_SHA)，Release ID $SOURCE_ID，官方 Codex $(jq -r .codexVersion upstream.lock.json)，ChatGPT 上传包 $SOURCE_VERSION。"
+            echo
+            echo "[安装说明]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TARGET/README.md#安装) · [变更明细]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TARGET/upstream.lock.json)"
           } > "$RUNNER_TEMP/notes.md"
-          gh release create "v$VERSION" "$ZIP" "$ZIP.sha256" --target "$TARGET" --latest \
-            --title "可画中国版 v$VERSION · 上游 $SOURCE_VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" "$ZIP" "$ZIP.sha256" "$SRC" "$SRC.sha256" --target "$TARGET" --latest \
+            --title "可画中国版 v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
           echo "[已发布中国版 v$VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION)" >> "$GITHUB_STEP_SUMMARY"

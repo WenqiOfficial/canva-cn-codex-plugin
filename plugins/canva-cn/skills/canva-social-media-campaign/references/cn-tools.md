@@ -10,7 +10,9 @@
 | `export-design` | `design_id`、`format` | — |
 | `generate-design` | `query`、`design_type` | `template_ids` |
 | `get-assets` | `asset_ids` | — |
+| `get-design-pages` | `design_id` | `offset`、`limit` |
 | `get-export-formats` | `design_id` | — |
+| `list-brand-kits` | — | `continuation`、`limit`、`resolve_icon_thumbnails` |
 | `merge-designs` | `type`、`operations` | `title`、`design_id` |
 | `read-design` | `design_id` | `open_transaction`、`transaction_id`、`filter` |
 | `resize-design` | `design_id`、`design_type` | — |

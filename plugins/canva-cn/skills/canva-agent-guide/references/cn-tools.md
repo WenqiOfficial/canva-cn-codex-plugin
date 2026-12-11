@@ -4,21 +4,27 @@
 
 | 工具 | 必填字段 | 可选或按条件填写 |
 | --- | --- | --- |
+| `autofill-design` | `data` | `brand_template_id`、`design_id`、`update_in_place`、`title` |
+| `comment-on-design` | `design_id`、`message_plaintext` | — |
 | `copy-design` | `design_id` | `page_numbers` |
 | `create-design-from-brand-template` | `brand_template_id` | `page_numbers` |
 | `create-folder` | `name`、`parent_folder_id` | — |
 | `export-design` | `design_id`、`format` | — |
 | `generate-design` | `query`、`design_type` | `template_ids` |
 | `get-assets` | `asset_ids` | — |
+| `get-brand-template-dataset` | `template_id` | — |
 | `get-design-pages` | `design_id` | `offset`、`limit` |
 | `get-export-formats` | `design_id` | — |
 | `get-logged-in-account-details` | — | — |
 | `help` | `prompt` | — |
 | `import-design-from-url` | `url`、`name` | `intended_design_type` |
+| `list-comments` | `design_id` | `limit`、`continuation` |
 | `list-folder-items` | `folder_id` | `item_types`、`sort_by`、`continuation` |
+| `list-replies` | `design_id`、`comment_id` | `limit`、`continuation` |
 | `merge-designs` | `type`、`operations` | `title`、`design_id` |
 | `move-item-to-folder` | `item_id`、`to_folder_id` | — |
 | `read-design` | `design_id` | `open_transaction`、`transaction_id`、`filter` |
+| `reply-to-comment` | `design_id`、`comment_id`、`message_plaintext` | — |
 | `resize-design` | `design_id`、`design_type` | — |
 | `resolve-shortlink` | `shortlink_id` | — |
 | `search-brand-templates` | — | `query`、`dataset`、`design_types`、`continuation`、`limit`、`brand_kit_id` |
