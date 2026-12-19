@@ -15,7 +15,7 @@ description: "在可画中国版创建海报、PPT 演示文稿、小红书笔�
 2. 区分从零生成、精确复用和文件转换。仅当用户要转换已公开的 HTTPS 源文档或网页时才用 `import-design-from-url` 的 url 和 name。不得把私有、本地或代理生成文件转为公网链接。不能将扁平图片还原为分层设计。
 3. 用 `search-folders` 和 `list-folder-items` 确认位置。用户要求新建文件夹时给 `create-folder` 传 name、parent_folder_id；明确要求移动时给 `move-item-to-folder` 传 item_id、to_folder_id。
 4. 用户要求不打开网页、使用旧稿重做或绘制原生元素时，转 `canva-cn-native-design`。查找母版转 `canva-cn-template-manager`，矢量绘图转 `canva-cn-vector-illustration`，逐项校对转 `canva-cn-content-check`。`get-logged-in-account-details` 单独返回 -32602 时，不据此判断授权失效。
-5. 修改已有设计转 `canva-edit-design`，品牌检查转 `canva-brand-check`，成批填充转 `canva-bulk-create`，印刷宣传单转 `canva-create-flyer`。授权失效时请用户在 Codex 重新连接 canva-cn，再重试一次。
+5. 修改已有设计转 `canva-edit-design`，品牌检查转 `canva-brand-check`，成批填充转 `canva-bulk-create`，印刷宣传单转 `canva-create-flyer`。授权失效时请用户在当前客户端重新连接 canva-cn，再重试一次。
 
 ## 操作约束
 

@@ -15,7 +15,7 @@ than this file.
 
 Do this once per session, before the first Canva call.
 
-1. 从本次会话查找 `canva-cn`。只连接 https://mcp.canva.cn/mcp，未连接时提示在 Codex 中完成中国版授权。
+1. 从本次会话查找 `canva-cn`。只连接 https://mcp.canva.cn/mcp，未连接时提示在当前客户端中完成中国版授权。
 2. **Find the skills.** Use the skills available in the host or installed with the Canva plugin. Load a skill when its description fits.
 3. **Use the live tool list and schemas.** Feature flags, scopes and host configuration can change which tools are callable. If a named tool is missing, look for an exposed tool whose description covers the same job. Explain the gap if none does.
 

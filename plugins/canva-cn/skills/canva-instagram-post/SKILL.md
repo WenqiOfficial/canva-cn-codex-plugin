@@ -39,3 +39,4 @@ description: "在可画中国版制作 Instagram 单图、轮播或限时动态�
 
 调用前按需查阅[中国版工具参数](references/cn-tools.md)。
 执行前阅读[适配后的官方指南](references/official-guide.md)，按相应章节核对步骤、样例与质量要求。
+交付前核对[发布与交付](references/delivery.md)。

@@ -1,0 +1,17 @@
+{
+  "name": "canva-cn-skills",
+  "owner": {
+    "name": "WenqiOfficial"
+  },
+  "metadata": {
+    "description": "用可画中国版制作海报、演示文稿、小红书笔记和简历，复用母版、绘制矢量插画、校对内容并批量填充模板。",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "canva-cn",
+      "source": "./plugins/canva-cn-claude",
+      "description": "用可画中国版制作海报、演示文稿、小红书笔记和简历，复用母版、绘制矢量插画、校对内容并批量填充模板。"
+    }
+  ]
+}

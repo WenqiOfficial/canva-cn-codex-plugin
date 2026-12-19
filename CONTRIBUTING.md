@@ -1,6 +1,6 @@
 # 参与维护
 
-[返回首页](README.md) · [提交问题](https://github.com/WenqiOfficial/canva-cn-codex-plugin/issues/new/choose) · [同步记录](https://github.com/WenqiOfficial/canva-cn-codex-plugin/actions/workflows/sync-release.yml)
+[返回首页](README.md) · [提交问题](https://github.com/WenqiOfficial/canva-cn-plugin/issues/new/choose) · [同步记录](https://github.com/WenqiOfficial/canva-cn-plugin/actions/workflows/sync-release.yml)
 
 ## 反馈与改进
 
@@ -8,52 +8,57 @@
 
 提交改动前先从 `main` 新建分支。一个拉取请求只解决一件事，说明改动前后的行为和已做的验证。纯文档改动不需要升级插件版本。
 
-## 文件位置
+[架构评估与第 13 次运行复盘](docs/architecture.md)
 
-| 想改什么 | 修改位置 |
+## 源码与生成结果
+
+| 修改目标 | 源文件 |
 | --- | --- |
-| 首页与安装说明 | [README.md](README.md) |
-| 适配技能的中文说明和步骤 | [adapters/skills.mjs](adapters/skills.mjs) |
-| 多个技能共用的中国版操作规则 | [adapters/workflows.mjs](adapters/workflows.mjs) |
-| 四个中国版增强技能 | [adapters/extensions.mjs](adapters/extensions.mjs) |
-| 官方操作段落和中国版对应写法 | [adapters/overrides.json](adapters/overrides.json) |
-| Git 源码快照和差异检查 | [scripts/upstream.mjs](scripts/upstream.mjs) |
-| 完整输入定义 | [adapters/cn-schemas.json](adapters/cn-schemas.json) |
-| 工具名称和顶层参数 | [adapters/cn-tools.json](adapters/cn-tools.json) |
-| 插件名称、图标、登录配置和生成检查 | [scripts/sync.mjs](scripts/sync.mjs) |
-| 同步计划、打包和发布 | [sync-release.yml](.github/workflows/sync-release.yml) |
+| 中文步骤、触发条件、四项增强功能 | [skills.mjs](adapters/skills.mjs) · [extensions.mjs](adapters/extensions.mjs) |
+| 共用 MCP 操作、预览和保存规则 | [workflows.mjs](adapters/workflows.mjs) |
+| 上游段落与中国版替换文本 | [overrides.json](adapters/overrides.json) |
+| 中国版参数快照和索引 | [cn-schemas.json](adapters/cn-schemas.json) · [cn-tools.json](adapters/cn-tools.json) |
+| 源码读取、变更判断、锁文件 | [upstream.mjs](scripts/upstream.mjs) · [sync.mjs](scripts/sync.mjs) |
+| 技能编译与各客户端清单 | [skills.mjs](scripts/skills.mjs) · [packages.mjs](scripts/packages.mjs) |
+| 发布包与每日同步 | [package.py](scripts/package.py) · [sync-release.yml](.github/workflows/sync-release.yml) |
 
-`plugins/` 和 `.agents/plugins/marketplace.json` 由生成器管理。修改对应的源文件后重新生成，避免下次同步丢失改动。
+`plugins/` 中每个客户端都有完整的技能与参考资料。四套内容由同一份输入生成，避免手工修改副本。市场入口和各客户端的 MCP 配置也由生成器管理。Cursor 的两个工作区入口由 Git 符号链接指向同一技能目录。
 
-## 本地生成
+## 本地维护
 
-维护插件需要 Git 和 Node.js 24 或更高版本。生成器只使用 Node.js 标准库。以下命令在源码仓库根目录执行，示例使用 Bash。
+需要 Git、Node.js 24 或更高版本以及 Python 3.11 或更高版本。构建只依赖标准库。普通改动使用已锁定的官方快照，不需要联网或个人可画授权。
+
+```sh
+node scripts/sync.mjs
+node scripts/sync.mjs --check
+python scripts/package.py
+git diff --check
+```
+
+对照本机可用的客户端运行 `claude plugin validate ./plugins/canva-cn-claude`、`claude plugin validate .` 和 `agy plugin validate ./plugins/canva-cn-antigravity`。Codex 用独立 CODEX_HOME 添加本地市场。Cursor 在解压的工作区检查 MCP 和技能发现。结构校验与登录后的设计操作分开报告。
+
+## 官方发布与中国版适配
+
+每日计划于北京时间 08:17 读取 [Canva Skills 最新正式发布](https://github.com/canva-sdks/canva-skills/releases/latest)，也可手动运行。GitHub 可能延迟排程。上游会重建同一个标签，一天内多次更新以运行时可见的正式版为准。
+
+1. 读取 Release ID 和标签提交，核对完整 Git 树，按路径、模式和 blob 保存全部客户端、草稿及参考资料。上游脚本和软链接只作为数据归档。
+2. 选用官方 Cursor 包中的完整同名技能作为统一内容来源。独立 CLI 需要另外的授权机制，只存档。Codex 的试验性增减和市场文案变化不会改变中国版技能选择。
+3. 段落替换可容忍空白和换行差异。工具、权限、上传发布、未知技能、关键资源和无法唯一匹配的规则会触发审查。规则匹配不能保证识别所有语义变化，审查时仍需阅读前后正文。
+4. 兼容更新自动递增补丁号。工作流验证所有客户端和压缩包后才推送 main、创建 Release。已发布版本不重复发布。手动发布将版本号变更放在独立 PR，更新锁文件版本和变更记录，重新生成，并添加 `.github/releases/v版本号.md`。
+5. 同步结果为待审时，工作流更新同一个机器人草稿 PR，保留已发布版本。只有获取失败、代码错误、打包异常或无法建立审查等真正阻断流程的错误才报告失败。
+
+## 处理兼容性审查
+
+查看 `upstream/pending.json` 指出的差异和官方提交。审查分支只供比较，不能直接合并。从 main 建立修复分支，按需更新步骤和替换文本。确认敏感变化后，将核实过的完整 SHA 加入 [已审查提交](adapters/reviewed-revisions.json)。该记录不会跳过正文适配、工具验证和打包检查。
 
 ```sh
 mkdir -p .cache
 curl -fsSL https://api.github.com/repos/canva-sdks/canva-skills/releases/latest -o .cache/release.json
-node scripts/sync.mjs .cache/release.json
-node scripts/sync.mjs .cache/release.json --check
-git diff --check
+node scripts/sync.mjs .cache/release.json --keep-version
+node scripts/sync.mjs --check
 ```
 
-如果本地已有包含对应发布标签的上游仓库，可以把仓库路径作为第二个参数，例如 `node scripts/sync.mjs .cache/release.json ../canva-skills --check`。`--check` 只对比生成结果，不会改写插件。可安装的 Release ZIP 不包含维护脚本。
-
-## 同步与发布
-
-[GitHub Actions](.github/workflows/sync-release.yml) 每天计划于北京时间 **08:17** 检查[上游最新正式发布](https://github.com/canva-sdks/canva-skills/releases/latest)，也支持从默认分支手动运行。GitHub 可能延迟调度，长期无活动的公开仓库也可能需要[重新启用计划任务](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
-
-1. **识别发布**　上游会重建 `chatgpt-zip` 标签，所以同时核对 Release ID 和标签指向的提交。一天内若覆盖多次，只能同步检查时仍可见的最新正式版。
-2. **保存源码**　读取正式标签对应提交的完整 Git 树。路径、模式和 blob ID 逐个记录在 [快照](upstream/snapshot.json) 中。文本以保留末尾换行的行数组保存，二进制以 Base64 保存，软链接只保存目标字符串。相同内容共用一个 blob。读取时核对 Git 对象哈希，不检出或运行上游脚本。
-3. **生成技能**　按 Codex、Cursor、Claude、Antigravity 的顺序选择同名技能，当前为 4 个 Codex 和 11 个 Cursor。原始元数据保存在快照中，安装包使用中文触发说明。正文按完整段落精确替换，保留其它设计指南和示例。纸张和渠道尺寸表随包提供，国际版发布链接改为中国版交付说明。独立 CLI 技能和未启用草稿仅存档。四个中国版增强技能独立维护。
-4. **检查变化**　比对文件清单、工具引用、授权与写操作、版本、参考资料、登录地址和中国版参数。安全的内容更新直接生成。遇到新增文件、工具、敏感操作或替换规则失效时，工作流停止发布，将完整候选快照放在审查分支的 `upstream/pending.json` 中并尝试创建草稿 PR。失败日志和比较链接在任务摘要里。
-5. **发布**　上游 Release ID 或提交变化时自动递增中国版补丁号。打包前重复生成并检查差异。插件 ZIP 和官方原始源码 ZIP 各附 SHA-256。上游 Codex 版本与 ChatGPT 上传包版本分别记录。仅发布中国版更新时，单独发版本 PR，更新锁文件的 `version`、重新生成，再添加 `.github/releases/v版本号.md` 触发发布。
-
-### 处理审查分支
-
-1. 对照 [当前版本](upstream.lock.json) 的 revision、候选提交和生成日志，核实更新影响。不要直接合并待审快照。若仓库限制 Actions 创建 PR，维护者可通过任务摘要的比较链接创建，或配置仅有本仓库拉取请求读写权限的 `SYNC_PR_TOKEN`。
-2. 调整对应的中文步骤、工具映射和精确替换。每个 `from` 必须匹配一段完整且唯一的原文。确认敏感变化后，将本次完整提交 SHA 加入 [已审查提交](adapters/reviewed-revisions.json)。该记录不会跳过许可、工具、参数和安装包校验。
-3. 按上面的命令重新生成并核对。提交前移除待审文件，保留正式快照及锁文件。合并后手动运行同步任务或等待次日计划。若上游又有新发布，以新的候选差异为准。
+确认输入仍为目标提交。上游另有正式版时应重新核对。功能 PR 保持版本号，合并后用独立版本 PR 发布，再关闭已覆盖的草稿。已有匹配发布标签的本地上游仓库时，可将路径作为第二个参数传入。不要将带个人资料或授权信息的响应写入快照。
 
 ## 核对中国版能力
 

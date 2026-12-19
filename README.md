@@ -5,74 +5,73 @@
 <h1 align="center">可画中国版</h1>
 
 <p align="center">
-  在 Codex 里用中文做海报、PPT、小红书和简历，也能用旧稿重新排版、画插图和批量填充模板。<br>
-  <sub>社区维护的 Codex 插件 · 使用 canva.cn 账号登录</sub>
+  用中文做海报、PPT、小红书和简历，也能用旧稿重新排版、画插图和批量填充模板。<br>
+  <sub>Codex · Claude Code · Antigravity · Cursor · Agent Skills<br>社区维护，使用 canva.cn 账号授权</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/WenqiOfficial/canva-cn-codex-plugin/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/WenqiOfficial/canva-cn-codex-plugin?style=flat&amp;label=release&amp;color=6956E8"></a>
-  <a href="#技能一览"><img alt="19 个 Codex 技能" src="https://img.shields.io/badge/Codex-19%20skills-008F99?style=flat"></a>
-  <a href="https://github.com/WenqiOfficial/canva-cn-codex-plugin/actions/workflows/sync-release.yml"><img alt="上游同步状态" src="https://img.shields.io/github/actions/workflow/status/WenqiOfficial/canva-cn-codex-plugin/sync-release.yml?branch=main&amp;label=sync&amp;style=flat"></a>
+  <a href="https://github.com/WenqiOfficial/canva-cn-plugin/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/WenqiOfficial/canva-cn-plugin?style=flat&amp;label=release&amp;color=6956E8"></a>
+  <a href="#技能一览"><img alt="19 个技能" src="https://img.shields.io/badge/Agent%20Skills-19-008F99?style=flat"></a>
+  <a href="https://github.com/WenqiOfficial/canva-cn-plugin/actions/workflows/sync-release.yml"><img alt="上游同步状态" src="https://img.shields.io/github/actions/workflow/status/WenqiOfficial/canva-cn-plugin/sync-release.yml?branch=main&amp;label=sync&amp;style=flat"></a>
 </p>
 
 <p align="center">
-  <a href="#安装"><strong>安装</strong></a>　·　<a href="#试一试">试一试</a>　·　<a href="#常见问题">常见问题</a>　·　<a href="https://github.com/WenqiOfficial/canva-cn-codex-plugin/issues/new/choose">反馈</a>
+  <a href="#安装"><strong>安装</strong></a>　·　<a href="#试一试">试一试</a>　·　<a href="#常见问题">常见问题</a>　·　<a href="https://github.com/WenqiOfficial/canva-cn-plugin/issues/new/choose">反馈</a>
 </p>
 
 ## 安装
 
-任选一种方式安装，再用可画中国版账号授权。
+选用你正在使用的客户端，安装后连接 **canva-cn**，用可画中国版账号授权。
 
-### 从插件市场安装
+| 客户端 | 推荐入口 |
+| --- | --- |
+| [Codex](#codex) | 在「添加插件市场」中粘贴 `WenqiOfficial/canva-cn-plugin` |
+| [Claude Code](#claude-code) | 运行 `/plugin install canva-cn --marketplace WenqiOfficial/canva-cn-plugin` |
+| [Antigravity](#antigravity) | 用 `/plugin marketplace add` 添加仓库，再安装插件 |
+| [Cursor](#cursor) | 下载 [Cursor 工作区 ZIP](https://github.com/WenqiOfficial/canva-cn-plugin/releases/latest)，解压后打开 |
+| [其他客户端](docs/agent-skills.md) | 下载 [通用技能包](https://github.com/WenqiOfficial/canva-cn-plugin/releases/latest)，配置中国版 MCP |
 
-在 Codex 的插件页面选择 **添加插件市场**，把下面的 GitHub 仓库名粘贴到 **来源**。
-
-```text
-WenqiOfficial/canva-cn-codex-plugin
-```
-
-点击 **添加**，再找到 **可画中国版**，点击 **安装**。
-
-### 让 AI 帮你安装
-
-把这句话发给能操作本机终端的 AI 助手。
+**也可以让 AI 帮你安装**。把这句话发给能操作本机的助手。
 
 ```text
-请在 Codex 添加这个 GitHub 插件市场，
-安装「可画中国版」并引导我登录。
-WenqiOfficial/canva-cn-codex-plugin
+请从 https://github.com/WenqiOfficial/canva-cn-plugin 安装适合当前客户端的可画中国版插件，保留已有配置，并引导我完成 canva.cn 授权。
 ```
 
-<details>
-<summary>使用命令行或下载 ZIP 安装</summary>
+### Codex
 
-**Codex CLI**
+在插件页添加上述市场，搜索 **可画中国版** 并安装。也可以在终端执行以下命令。
 
 ```sh
-codex plugin marketplace add WenqiOfficial/canva-cn-codex-plugin
+codex plugin marketplace add WenqiOfficial/canva-cn-plugin
 codex plugin add canva-cn@canva-cn-skills
 ```
 
-**ZIP 安装**
+已有用户保留原来的市场和插件标识，按[更新说明](#更新)刷新即可。离线安装可下载 `canva-cn-codex-plugin-v*.zip`，解压后进入包含 `.agents` 和 `plugins` 的目录，先执行 `codex plugin marketplace add .`，再执行上面的第二行。
 
-从 [最新版本](https://github.com/WenqiOfficial/canva-cn-codex-plugin/releases/latest) 下载 `canva-cn-codex-plugin-v*.zip`，完整解压并保留隐藏目录。在包含 `.agents` 和 `plugins` 的 `canva-cn` 目录中执行以下命令。
+### Claude Code
 
-```sh
-codex plugin marketplace add .
-codex plugin add canva-cn@canva-cn-skills
+```text
+/plugin install canva-cn --marketplace WenqiOfficial/canva-cn-plugin
 ```
 
-如果没有弹出登录页面且尚未授权，执行以下命令。
+如果当前版本需要先添加市场，可使用下方 Antigravity 的两条命令。要在本地试用，解压 `canva-cn-claude-v*.zip` 后执行 `claude --plugin-dir ./canva-cn`。
 
-```sh
-codex mcp login canva-cn --oauth-client-registration dcr
+### Antigravity
+
+```text
+/plugin marketplace add WenqiOfficial/canva-cn-plugin
+/plugin install canva-cn@canva-cn-skills
 ```
 
-</details>
+也可以从 [Release](https://github.com/WenqiOfficial/canva-cn-plugin/releases/latest) 获取包含 `plugin.json` 和 MCP 配置的 `canva-cn-antigravity-v*.zip`。
+
+### Cursor
+
+下载 `canva-cn-cursor-v*.zip`，保留隐藏目录，打开解压后的工作区。在 Cursor 设置中连接 `canva-cn`。[已有项目的合并方法](.cursor/README.md)适用于需要保留其他服务的情况。仓库也提供 Cursor 市场清单，目前使用本地工作区即可。
 
 ## 试一试
 
-新开一个 Codex 对话，复制下面这句话。第一张海报不需要准备模板或素材。
+新开一个对话，复制下面这句话。第一张海报不需要准备模板或素材。
 
 ```text
 用可画中国版做一张「旧书交换会」海报。
@@ -112,6 +111,17 @@ codex mcp login canva-cn --oauth-client-registration dcr
 | 品牌规范 | [检查品牌一致性](plugins/canva-cn/skills/canva-brand-check/SKILL.md) · [应用品牌样式](plugins/canva-cn/skills/canva-apply-brand/SKILL.md) |
 | 模板与数据 | [设置填充字段](plugins/canva-cn/skills/canva-template-autofill-setup/SKILL.md) · [填充模板](plugins/canva-cn/skills/canva-autofill/SKILL.md) · [批量创建](plugins/canva-cn/skills/canva-bulk-create/SKILL.md) |
 
+## 更新
+
+Codex 用户在终端刷新市场并重新安装。仓库改名后，旧 Git 地址仍可跳转，市场标识保持 `canva-cn-skills`。
+
+```sh
+codex plugin marketplace upgrade canva-cn-skills
+codex plugin add canva-cn@canva-cn-skills
+```
+
+Claude Code 和 Antigravity 用户可以用 `/plugin marketplace update canva-cn-skills` 刷新市场，再通过客户端更新插件。ZIP 用户请下载[最新版本](https://github.com/WenqiOfficial/canva-cn-plugin/releases/latest)，替换对应插件文件，保留自己添加的配置。
+
 ## 常见问题
 
 <details>
@@ -122,7 +132,7 @@ codex mcp login canva-cn --oauth-client-registration dcr
 </details>
 
 <details>
-<summary>登录时出现 Internal Server Error</summary>
+<summary>Codex 登录时出现 Internal Server Error</summary>
 
 关闭旧的报错页面，在本机终端执行下面的命令，再到新打开的可画中国版页面完成授权。
 
@@ -153,20 +163,6 @@ AI 生成时，可画可能只返回候选链接和缩略图。插件会先检�
 </details>
 
 <details>
-<summary>如何更新？</summary>
-
-通过 GitHub 添加市场的用户，可以在终端执行以下命令刷新市场并更新插件。
-
-```sh
-codex plugin marketplace upgrade canva-cn-skills
-codex plugin add canva-cn@canva-cn-skills
-```
-
-通过 ZIP 安装的用户，请下载[新版安装包](https://github.com/WenqiOfficial/canva-cn-codex-plugin/releases/latest)，解压到原来的本地市场目录，再执行第二行命令。
-
-</details>
-
-<details>
 <summary>能生成视频、抠图或直接发布吗？</summary>
 
 暂不支持生成视频、自动抠图、写入品牌套件或一键发布到社交平台。可以用已有图片制作视频封面。插件只连接 `https://mcp.canva.cn/mcp`，具体可用功能和额度取决于可画账户。
@@ -177,12 +173,12 @@ codex plugin add canva-cn@canva-cn-skills
 
 每天北京时间 **08:17** 检查 [Canva Skills 正式发布](https://github.com/canva-sdks/canva-skills/releases/latest)。仓库保存该提交的完整源码，插件加载 15 个官方适配技能和 4 个中国版增强技能。官方设计指南保留可复用的英文原文，中国版操作步骤和差异说明使用中文。
 
-兼容更新通过检查后自动发布。新增工具、授权和保存流程等敏感变化会转入审查，现有版本保持可用。每个版本分别提供插件安装包和官方源码包，安装只需下载名称以 `canva-cn-codex-plugin-` 开头的 ZIP。
+兼容更新通过检查后自动发布。新增工具、授权和保存流程等敏感变化会转入审查，已有版本保持不变。每版提供四个客户端包、通用技能包和独立的官方源码归档。`SHA256SUMS` 可用于检查下载内容。
 
-[查看同步记录](https://github.com/WenqiOfficial/canva-cn-codex-plugin/actions/workflows/sync-release.yml) · [查看本版来源与变更](upstream.lock.json)
+[查看同步记录](https://github.com/WenqiOfficial/canva-cn-plugin/actions/workflows/sync-release.yml) · [查看本版来源与变更](upstream.lock.json)
 
 ## 反馈与贡献
 
-[报告问题](https://github.com/WenqiOfficial/canva-cn-codex-plugin/issues/new?template=bug.yml) · [建议新功能](https://github.com/WenqiOfficial/canva-cn-codex-plugin/issues/new?template=idea.yml) · [参与维护](https://github.com/WenqiOfficial/canva-cn-codex-plugin/blob/main/CONTRIBUTING.md)
+[报告问题](https://github.com/WenqiOfficial/canva-cn-plugin/issues/new?template=bug.yml) · [建议新功能](https://github.com/WenqiOfficial/canva-cn-plugin/issues/new?template=idea.yml) · [隐私说明](PRIVACY.md) · [参与维护](https://github.com/WenqiOfficial/canva-cn-plugin/blob/main/CONTRIBUTING.md)
 
 本项目基于 [Canva Skills](https://github.com/canva-sdks/canva-skills) 适配，独立维护中国版增强功能。采用 [Apache 2.0](LICENSE) 许可，详见 [NOTICE](NOTICE)。Canva 和可画商标归各自权利人所有。

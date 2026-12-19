@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "canva-cn",
+  "version": "1.1.0",
+  "description": "用可画中国版制作海报、演示文稿、小红书笔记和简历，复用母版、绘制矢量插画、校对内容并批量填充模板。",
+  "author": {
+    "name": "WenqiOfficial"
+  },
+  "homepage": "https://github.com/WenqiOfficial/canva-cn-plugin",
+  "repository": "https://github.com/WenqiOfficial/canva-cn-plugin",
+  "license": "Apache-2.0",
+  "displayName": "可画中国版",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "canva",
+    "可画",
+    "中国版",
+    "design",
+    "海报",
+    "小红书",
+    "PPT",
+    "模板"
+  ],
+  "suggestedPrompts": [
+    "把这份提纲做成可画演示文稿",
+    "用旧稿做一张新的可编辑海报",
+    "逐页核对活动日期和地点"
+  ],
+  "skills": [
+    "./skills/canva-agent-guide",
+    "./skills/canva-apply-brand",
+    "./skills/canva-autofill",
+    "./skills/canva-brand-check",
+    "./skills/canva-bulk-create",
+    "./skills/canva-cn-content-check",
+    "./skills/canva-cn-native-design",
+    "./skills/canva-cn-template-manager",
+    "./skills/canva-cn-vector-illustration",
+    "./skills/canva-create-flyer",
+    "./skills/canva-design-feedback",
+    "./skills/canva-edit-design",
+    "./skills/canva-implement-feedback",
+    "./skills/canva-instagram-post",
+    "./skills/canva-product-ad",
+    "./skills/canva-resize-for-social-media",
+    "./skills/canva-social-media-campaign",
+    "./skills/canva-template-autofill-setup",
+    "./skills/canva-thumbnail-maker"
+  ]
+}

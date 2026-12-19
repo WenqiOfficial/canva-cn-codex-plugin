@@ -85,7 +85,7 @@ Look at the image once it is in Canva and note three things:
 
 ### 4. Settle brand
 
-- If the user asked for "on brand", "our colours" or "our logo", call `list-brand-kits`. One kit: use it. Several: show the names and ask. None: say so and ask whether to continue without one.
+- 需要品牌样式时，先用 `list-brand-kits` 核实套件。缺少套件时，向用户索取参考稿或规范，按 `canva-apply-brand` 调整副本。不要写入品牌套件。
 - 未指定品牌时尊重原模板及商品本身的视觉信息。
 
 ### 5. 在可编辑副本中排版
