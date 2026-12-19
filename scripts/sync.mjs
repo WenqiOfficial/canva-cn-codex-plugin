@@ -98,13 +98,17 @@ function write(output) {
     assert.equal(actual,target,'Unexpected Cursor workspace link: '+path);
     assert.equal(resolve(dirname(full),actual),file(hosts.cursor.dir+'/skills'));
   }
-  for (const base of ['plugins', ...Object.values(hosts).map(h => dirname(h.catalog))]) {
-    if (!existsSync(file(base))) continue;
-    for (const entry of readdirSync(file(base),{recursive:true,withFileTypes:true})) {
-      const path = resolve(entry.parentPath,entry.name).slice(root.length).replaceAll('\\','/');
-      if (entry.isDirectory() || links.has(path) || entry.name === 'README.md' && path === base+'/README.md') continue;
-      assert(entry.isFile() && output.has(path),'Unexpected package entry: '+path);
+  // Node's recursive directory enumeration can follow workspace links on Linux.
+  function inspect(path, base) {
+    for (const entry of readdirSync(file(path),{withFileTypes:true})) {
+      const child = path+'/'+entry.name;
+      if (links.has(child) || child === base+'/README.md') continue;
+      if (entry.isDirectory()) inspect(child,base);
+      else assert(entry.isFile() && output.has(child),'Unexpected package entry: '+child);
     }
+  }
+  for (const base of ['plugins', ...Object.values(hosts).map(h => dirname(h.catalog))]) {
+    if (existsSync(file(base))) inspect(base,base);
   }
   for (const [path,text] of output) {
     if (existsSync(file(path))) {
