@@ -37,7 +37,7 @@ export function capture(source, revision) {
 
 export function bytes(snapshot,path) {
   const blob = snapshot.blobs[snapshot.files[path]?.oid];
-  assert(blob, 'Missing upstream file '+path);
+  requireCompatible(blob, '上游文件缺失', [path]);
   return blob.lines ? Buffer.from(blob.lines.join('\n')) : Buffer.from(blob.base64,'base64');
 }
 
@@ -47,35 +47,53 @@ export function diffFiles(before,after) {
     before?.files[path]?.mode !== after.files[path]?.mode);
 }
 
-// A new release can change design advice automatically. Review changes to operational instructions,
-// tool names, permissions, client configuration or the structure of the selected skill packages.
-export function review(before,after,paths,approved) {
+export class ReviewRequired extends Error {
+  constructor(message, paths = []) {
+    super(message);
+    this.paths = paths;
+  }
+}
+
+export function requireCompatible(ok, message, paths) {
+  if (!ok) throw new ReviewRequired(message, paths);
+}
+
+// Changes to unused client copies and descriptive marketplace text stay in the archive.
+// Only files that can affect the installed workflows need a content review here.
+export function review(before, after, paths, approved, skillRoot) {
   if (!before || before.revision === after.revision || approved.includes(after.revision)) return;
-  const sensitive = /[\x00-\x08\u202a-\u202e\u2066-\u2069]|[~`]|https?:|www\.|[<>]|\]\(|\b(?:mcp|auth\w*|password|oauth|credential\w*|token|secret|callback|confirm\w*|consent|permiss\w*|approv\w*|commit\w*|transaction\w*|save\w*|publish\w*|upload\w*|export\w*|overwrite\w*|delet\w*|merg\w*|execut\w*|browser|prompt|ignore|tool\w*|curl|wget|bash|npm|powershell)\b|[a-z]+[-_][a-z]+[-_][a-z]+|授权|审批|确认|保存|删除|覆盖|上传|执行|忽略/i;
+  const sensitive = /[\x00-\x08\u202a-\u202e\u2066-\u2069]|[~`]|https?:|www\.|[<>]|\]\(|\b(?:mcp|auth\w*|password|oauth|credential\w*|token|secret|callback|confirm\w*|consent|permiss\w*|approv\w*|commit\w*|transaction\w*|save\w*|publish\w*|upload\w*|export\w*|overwrite\w*|delet\w*|merg\w*|execut\w*|browser|prompt|instructions?|system|credentials?|redirect|secret|fetch|webhook|run|shell|download|grant|token|api|send|external|agent|sudo|install|ignore|tool\w*|curl|wget|bash|npm|powershell)\b|[a-z]+[-_][a-z]+[-_][a-z]+|授权|审批|确认|保存|删除|覆盖|上传|执行|忽略/i;
   const blocked = [];
   for (const path of paths) {
     const a = before.files[path], b = after.files[path];
-    if (!a || !b || a.mode !== b.mode || b.mode === '120000') { blocked.push(path); continue; }
-    if (/(^|\/)(?:\.mcp|mcp_config|plugin|marketplace)\.json$/.test(path)) {
-      const stable = state => JSON.parse(bytes(state,path).toString(), (key,value) => key === 'version' ? undefined : value);
-      if (JSON.stringify(stable(before)) !== JSON.stringify(stable(after))) blocked.push(path);
+    if (path === 'LICENSE' || /\/(?:\.?mcp|mcp_config)\.json$/.test(path) ||
+        path === 'plugins/canva-codex/chatgpt-upload/assets/logo.png') {
+      blocked.push(path);
       continue;
     }
-    if (!path.includes('/skills/') && !path.includes('/inactive-skills/')) continue;
-    const risk = state => state.blobs[state.files[path].oid].lines?.filter(line => sensitive.test(line)) ?? null;
+    if (!path.startsWith(skillRoot) || path.startsWith(skillRoot+'canva-cli/')) continue;
+    if (!a || !b || a.mode !== b.mode || b.mode !== '100644') {
+      blocked.push(path);
+      continue;
+    }
+    const risk = state => state.blobs[state.files[path].oid].lines
+      ?.map(line => line.trim().replace(/\s+/g,' ')).filter(line => sensitive.test(line));
     const oldLines = risk(before), newLines = risk(after);
     if (!oldLines || !newLines || JSON.stringify(oldLines) !== JSON.stringify(newLines)) blocked.push(path);
   }
-  assert(!blocked.length, 'Review required for upstream changes in '+JSON.stringify(blocked));
+  requireCompatible(!blocked.length, '上游修改了中国版使用的操作说明、资源或服务配置', blocked);
 }
 
-export function adapt(text,changes,label) {
-  let value = '\n'+text.trimEnd()+'\n';
+// Match whole blocks, tolerating reflow and trailing spaces. Ambiguous changes require a new mapping.
+export function adapt(text, changes, label) {
+  let value = text;
   for (const {from,to} of changes) {
-    const token = '\n'+from+'\n';
-    const index = value.indexOf(token);
-    assert(index >= 0 && index === value.lastIndexOf(token), 'Review changed or ambiguous override in '+label+' at '+from.slice(0,48));
-    value = value.slice(0,index)+'\n'+to+'\n'+value.slice(index+token.length);
+    const words = from.trim().split(/\s+/).map(word => word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+    const pattern = new RegExp('^[ \\t]*'+words.join('\\s+')+'[ \\t]*$', 'gm');
+    const hits = [...value.matchAll(pattern)];
+    requireCompatible(hits.length === 1, '需要核对替换规则 '+label+' · '+from.trim().slice(0,64), [label]);
+    const {index,0:match} = hits[0];
+    value = value.slice(0,index)+to+value.slice(index+match.length);
   }
   return value.trim().replace(/[ \t]+$/gm,'');
 }

@@ -5,7 +5,7 @@ body:
   - type: textarea
     id: prompt
     attributes:
-      label: 你想对 Codex 说什么？
+      label: 你想让可画完成什么任务？
       description: 用一句话描述你的需求，示例数据请用虚构内容。
       placeholder: 把这张活动海报做成一套不同尺寸的宣传图，并按渠道命名。
     validations:

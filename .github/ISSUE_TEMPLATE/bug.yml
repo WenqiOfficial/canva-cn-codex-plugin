@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         这里的内容公开可见。请隐去账号信息、设计链接、完整授权地址和令牌。
-        登录页报错时，可以先试试 [常见问题](https://github.com/WenqiOfficial/canva-cn-codex-plugin#常见问题) 中的重新登录方法。
+        登录页报错时，可以先试试 [常见问题](https://github.com/WenqiOfficial/canva-cn-plugin#常见问题) 中的重新登录方法。
   - type: dropdown
     id: stage
     attributes:
@@ -30,5 +30,5 @@ body:
   - type: input
     id: environment
     attributes:
-      label: 使用环境（选填）
-      placeholder: Windows 11 / Codex 桌面版 / 插件 v1.0.2
+      label: 客户端与版本
+      placeholder: Windows 11 / Codex 桌面版 / 插件 v1.2.0

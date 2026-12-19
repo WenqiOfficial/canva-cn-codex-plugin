@@ -53,7 +53,7 @@ If the user gives a weekday and a date, check that they agree. When they do not,
 Use the first that applies.
 
 1. 用户指定的品牌模板用 `search-brand-templates` 核实。有字段时转 `canva-autofill`，无字段时用 `create-design-from-brand-template`。
-2. **"On brand", "our colours", "our logo".** Call `list-brand-kits`. If the user named the brand and exactly one kit matches that name, use it. Otherwise, one kit: use it. Several: show the names and ask. None: say so and ask whether to continue without one. A missing-scope error means the user needs to reconnect the Canva connector.
+2. 如需品牌样式，用 `list-brand-kits` 核实套件，存在多个匹配时请用户选择。没有套件时，征得同意后可按品牌资料用 `canva-apply-brand` 调整副本，或继续无品牌方案。
 3. 需要匹配已有设计时，用 `copy-design` 创建副本再编辑。
 4. **None of the above.** Generate from the brief alone. Do not stop to ask about brand when the user did not raise it.
 

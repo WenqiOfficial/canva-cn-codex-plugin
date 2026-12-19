@@ -2,7 +2,7 @@
   "agent-guide": [
     {
       "from": "1. **Find the tools.** Look in your tool list for the Canva MCP server\n   (`https://mcp.canva.com/mcp`). Hosts prefix tool names differently\n   (`Canva:create-design`, `mcp__Canva__create-design`, and so on), so match on\n   the part after the prefix. If no Canva tools are listed, tell the user the\n   Canva connector needs to be connected and stop.",
-      "to": "1. 从本次会话查找 `canva-cn`。只连接 https://mcp.canva.cn/mcp，未连接时提示在 Codex 中完成中国版授权。"
+      "to": "1. 从本次会话查找 `canva-cn`。只连接 https://mcp.canva.cn/mcp，未连接时提示在当前客户端中完成中国版授权。"
     },
     {
       "from": "| A new design from a brief (deck, doc, poster, flyer, social post, resume, website) | `create-design` | If no widget is shown, poll `get-create-design-async-job` with the returned job ID and continuation token |",
@@ -39,12 +39,16 @@
       "to": "## Part 1: 核实已有品牌资料"
     },
     {
-      "from": "4. **Save exact assets.** Always save at least the **exact logo file** and **one product image**.\n   - Find or create the Canva folder named exactly `LLM Brand Assets` (`search-folders`, exact match only; else `create-folder` with `parent_folder_id: \"root\"`). Never make a second one.\n   - Upload originals with `upload-asset-from-url` using the source URL with no resize, quality or format parameters. Check the returned width and height match the source.\n   - Name each asset `[type] Brand - description`. Types: `[logo]`, `[website]`, `[product-image]`, `[branded-layout]`, `[photography]`, `[other]`.\n   - Move each into the folder (`move-item-to-folder`) and confirm with `list-folder-items`.\n   - If an exact file doesn't exist (for example an inline SVG logo), say so and ask the user for it. Never redraw or substitute.\n5. **Preview and confirm.** Show the logo, colours, fonts, photos and vibe card. Flag anything Canva can't hold (for example a licensed font) and propose a substitute for approval. Ask before saving.\n6. **Build the kit.** Use a brand kit tool if available, otherwise Canva's Brand area in the browser. Each person has one personal kit: if one exists, say so and confirm before replacing or emptying it. Treat any auto-filled kit as a draft.\n   - Canva's Brand Kit Builder fills a kit from the user's reference (website, PDF or image), but it only runs when a kit is created. Never promise photos or logos on an existing kit.\n   - \"Upload files\" opens a native file picker the browser cannot drive. Say so up front and ask the user to upload the logo and photo, or offer a regular Chrome route that needs their approval.\n   - Fonts such as Jost may not exist in Canva's picker. Propose a substitute (for example Josefin Sans) and disclose it.\n7. **Verify.** Reopen the kit and check every section against the preview. Fix mismatches. Report what actually saved, item by item. An upload alone is not a Brand Kit.",
+      "from": "4. **Save exact assets.** Always save at least the **exact logo file** and **one product image**.\n   - Find or create the Canva folder named exactly `LLM Brand Assets` (`search-folders`, exact match only; else `create-folder` with `parent_folder_id: \"root\"`). Never make a second one.\n   - Upload originals with `upload-asset-from-url` using the source URL with no resize, quality or format parameters. Check the returned width and height match the source.\n   - Name each asset `[type] Brand - description`. Types: `[logo]`, `[website]`, `[product-image]`, `[branded-layout]`, `[photography]`, `[other]`.\n   - Move each into the folder (`move-item-to-folder`) and confirm with `list-folder-items`.\n   - If an exact file doesn't exist (for example an inline SVG logo), say so and ask the user for it. Never redraw or substitute.\n5. **Preview and confirm.** Show the logo, colours, fonts, photos and vibe card. Flag anything Canva can't hold (for example a licensed font) and propose a substitute for approval. Ask before saving.\n6. **Build the kit.** Use a brand kit tool if available, otherwise Canva's Brand area in the browser. Each person has one personal kit: if one exists, say so and confirm before replacing or emptying it. Treat any auto-filled kit as a draft.\n   - In the browser, open Brand in a new tab with this exact link: `https://www.canva.com/brand/?utm_source=canva-skills&utm_medium=referral&utm_campaign=canva-apply-brand`. Canva reads the tags once, when the page loads, then drops them from the address bar. Build the whole kit in that tab. If the tab reloads or you need another tab, open the link again before you continue.\n   - Canva's Brand Kit Builder fills a kit from the user's reference (website, PDF or image), but it only runs when a kit is created. Never promise photos or logos on an existing kit.\n   - \"Upload files\" opens a native file picker the browser cannot drive. Say so up front and ask the user to upload the logo and photo, or offer a regular Chrome route that needs their approval.\n   - Fonts such as Jost may not exist in Canva's picker. Propose a substitute (for example Josefin Sans) and disclose it.\n7. **Verify.** Reopen the kit and check every section against the preview. Fix mismatches. Report what actually saved, item by item. An upload alone is not a Brand Kit.",
       "to": "4. 用 `list-brand-kits` 核对已有套件。记录经授权的真实 Logo、照片、色值和字体，向用户确认提取结果。无法读取的资料请用户补充。\n5. 不自行创建文件夹、移动素材或写入品牌套件。不能取得准确字体时说明差异。"
     },
     {
       "from": "1. **Read the folder.** Search for `LLM Brand Assets`, list it, and choose this brand's assets by their `[type]` names. Re-capture first if the logo or a product image is missing.\n2. **Use a template if one fits.** Check `search-brand-templates` with the kit ID. If one suits the format and content, use `create-design-from-brand-template`.\n3. **Otherwise use `create-design`.** Send the user's own words as the `brief`. **Do not add style, fonts, layout, headlines, claims or the vibe card.** Brand comes in through `brand_kit_id`, and the exact folder assets (extracted brand layout, logo, product shot) are used for the build. `references` is unreliable, so never depend on it.\n4. **The folder's exact assets win** over anything Canva generates. Replace any stock or generated image, and any text stand-in for the logo, with the matching image from `LLM Brand Assets`.\n5. **Never skip silently.** If a reference fails, tell the user straight away and offer a fix before continuing.\n6. **Fallback: copy, then edit in the browser.** If `create-design` ignores the assets, or `read-design` / `edit-design-v2` reject their arguments, tell the user straight away, then:\n   - Use `copy-design` on the closest approved layout (for example the brand's last post).\n   - Open the copy in the Canva editor in the browser.\n   - Change the copy by double-clicking the text, selecting all, and typing. Check the font and size after each edit.\n   - Switch the Brand panel to the right kit.\n   - Do not click the font samples in the Brand panel: that inserts a stray text box. Use undo if it happens.",
       "to": "1. 按用户指定的来源核实素材。仅复用确认过的模板或设计副本。\n2. 保持 Logo 的长宽比。优先通过 `edit-design` 暂存文字、颜色和素材调整，复读预览；缺失资源或不支持的调整要明确列出。"
+    },
+    {
+      "from": "7. For Instagram, also use the `canva-instagram-post` skill.",
+      "to": "3. Instagram 贴文可同时参考 `canva-instagram-post`。"
     },
     {
       "from": "The created design is only a starting point. Restyle it with `read-design` (`open_transaction: true`) then `edit-design-v2`. Do not re-prompt. Repairs are pre-authorised. The design is **not finished** until it passes the gate below.",
@@ -53,6 +57,10 @@
     {
       "from": "- **Imagery:** use the exact assets from the folder at their true aspect ratio. Remove generated or stock images if exact assets were given.",
       "to": "- **Imagery:** 使用确认过的品牌原图，保持画面风格和主体比例。"
+    },
+    {
+      "from": "- **Type:** match the brand's headline style. If the font isn't in Canva, use the closest and say it's a substitute.",
+      "to": "- **字体**　优先保留母版字体。可调整字号、字重和对齐。缺失的字体或不支持的字族调整需注明。"
     },
     {
       "from": "- **Logo:** use the exact `[logo]` asset. To resize, remove and re-add at true aspect ratio.",
@@ -65,14 +73,6 @@
     {
       "from": "Commit only after the gate passes. Return the links and a short gate report: each of the 7 items marked pass, with any deviation or anything you could not verify. Also disclose any copy Canva wrote, any asset that isn't an exact original, any photo whose licence is unchecked, and any font substituted. State which route was used (generated and restyled, or copy-and-edit), and flag any leftover content from a previous kit or brand (for example old brand voice text, photos or logos). If the preview cannot be inspected, say so instead of claiming a pass.",
       "to": "通过检查后展示预览，等用户明确批准后单独保存。交付真实链接，列出缺失的素材、字体或仍需调整的页面。"
-    },
-    {
-      "from": "- **Type:** match the brand's headline style. If the font isn't in Canva, use the closest and say it's a substitute.",
-      "to": "- **字体**　优先保留母版字体。可调整字号、字重和对齐。缺失的字体或不支持的字族调整需注明。"
-    },
-    {
-      "from": "7. For Instagram, also use the `canva-instagram-post` skill.",
-      "to": "3. Instagram 贴文可同时参考 `canva-instagram-post`。"
     }
   ],
   "autofill": [
@@ -145,6 +145,10 @@
     {
       "from": "1. **A brand template the user named or asked for.** Find it with `search-brand-templates`. If it has data fields, hand off to `canva-autofill`: the layout stays exactly as designed, which is what a template owner expects. If it has no fields, pass its ID as a reference in step 7 and tell the user the result is generated from the template, not a copy of it.",
       "to": "1. 用户指定的品牌模板用 `search-brand-templates` 核实。有字段时转 `canva-autofill`，无字段时用 `create-design-from-brand-template`。"
+    },
+    {
+      "from": "2. **\"On brand\", \"our colours\", \"our logo\".** Call `list-brand-kits`. If the user named the brand and exactly one kit matches that name, use it. Otherwise, one kit: use it. Several: show the names and ask. None: say so, then offer to build one with `canva-apply-brand` or ask whether to continue without one. A missing-scope error means the user needs to reconnect the Canva connector.",
+      "to": "2. 如需品牌样式，用 `list-brand-kits` 核实套件，存在多个匹配时请用户选择。没有套件时，征得同意后可按品牌资料用 `canva-apply-brand` 调整副本，或继续无品牌方案。"
     },
     {
       "from": "3. **An existing design to match.** Resolve it (short link, URL, ID or search) and pass its ID as a reference.",
@@ -229,16 +233,28 @@
   ],
   "instagram-post": [
     {
-      "from": "Send the user's prompt, intent and relevant context and unpadded to Canva. Pass supplied images and designs as references exactly. Preserve product imagery, packaging and factual claims. Fix visible defects before using the result as a template.\n\n**Tools:**\n- `create-design`: Create a new editable post. Follow its supported brand-kit or brand-template route when requested.\n- `upload-asset-from-url`: Upload reference media when needed and supported by its inputs.\n- `get-create-design-async-job`: Continue a pending creation job using its returned IDs and polling instructions.",
-      "to": "按是否需要真实照片或品牌选择模板副本或 poster 候选。生成不接受原图或精确尺寸，需要在可编辑稿上放入真实素材，按目标渠道调整尺寸。"
+      "from": "- `read-design` or `read-design-v2`: Read content, metadata and previews with the reader the host exposes.",
+      "to": "- 用 `read-design` 读取设计内容、元数据和预览。"
     },
     {
-      "from": "- `edit-design`: Commit the transaction after any approval required by the tool.",
-      "to": "- 等用户明确批准当前预览后，再用 `edit-design` 单独保存。"
+      "from": "  - If the user asks for their brand and `list-brand-kits` returns none, say so, then offer to build one with `canva-apply-brand` or continue without. Do not raise brand when the user did not.",
+      "to": "  - 指定品牌却没有套件时，询问是否按用户提供的规范使用 `canva-apply-brand`，或继续无品牌方案。"
+    },
+    {
+      "from": "Send the user's prompt, intent and relevant context to Canva. Pass the Canva IDs for reference images and designs. Preserve product imagery, packaging and factual claims. Fix visible defects before using the result as a template.\n\nPass the user's original prompt verbatim with their supplied context in the `create-design` prompt. Keep `user_intent` as the prefixed plain-language intent, not the user's prompt. Add creative direction or copy when the user asks for it. Choose the named Canva format where supported, such as `Instagram Post (Portrait)` or `Instagram Story`, and verify any requested dimensions and page count.\n\n**Tools:**\n- `create-design`: Create a new editable post. Use the chosen brand kit when requested. For an existing Brand Template, use `create-design-from-brand-template` for an unfilled copy or `get-brand-template-dataset` then `autofill-design` to populate named fields.\n- `upload-asset-from-url`: Upload reference media when needed and supported by its inputs.\n- `get-create-design-async-job`: If no widget is polling, use the returned job ID, continuation token and wait instructions. If a widget is polling, use the completed design ID when the host exposes it. Ask for the edit link if the completed widget withholds the ID and inspection needs it.",
+      "to": "制作创意草稿用 `generate-design` 的 poster 类型。指定品牌、原图或版式时，用 `create-design-from-brand-template` 或 `copy-design`，需要字段时先读取数据集再用 `autofill-design`。保留商品细节，取得正式设计 ID 后核对尺寸和页数。"
+    },
+    {
+      "from": "After returning the edit links, offer a publish-in-Canva link as described in `references/publish-links.md`, defaulting to Instagram unless the user names another platform.",
+      "to": "按实际渠道交付可编辑链接，不生成一键发布链接。"
     },
     {
       "from": "**Tool rule:** Follow current tool schemas, including how to open editing transactions. Prefix every `user_intent` with `[skill:canva-instagram-post]` on every call, including repeat calls. Preserve returned design, transaction and job IDs. Use `create-design` instead of legacy generation tools when available.",
       "to": "**调用规则**　持续使用当前技能标签。保留设计、事务和任务 ID，按中国版实时定义调用。"
+    },
+    {
+      "from": "- `references/publish-links.md`: how to build publish-in-Canva links and when to offer them. Read it when the final reply offers one.",
+      "to": "- `references/delivery.md` 说明可画中国版的交付方式。"
     }
   ],
   "product-ad": [
@@ -251,6 +267,10 @@
       "to": "| 独立商品图或渲染图 | 请用户提供已获授权的实物图，不生成替代品 |"
     },
     {
+      "from": "Make one ad per product, one product at a time, for up to five products in a run. Each ad takes around a minute to generate and needs its own product-match check, so larger sets are not practical here.",
+      "to": "每件商品独立记录文案和校验结果。数量较多时先确认一件样例，再分批处理。"
+    },
+    {
       "from": "- Already in Canva: find it with `search-designs` or `list-folder-items` (by file name, SKU or tag), and confirm with `get-assets` that it is the right product before using it.\n- Public URL, including an image URL taken from a catalogue row or product page: `upload-asset-from-url`.\n- File attached in chat: `create-upload-url` if the host exposes it, following its upload instructions.",
       "to": "- 已有素材用 `get-assets` 确认。已公开且经授权的 HTTPS 图片用 `upload-asset-from-url` 导入。本地照片请用户先上传到可画。"
     },
@@ -261,6 +281,10 @@
     {
       "from": "Offer `remove-background` only when the user asks for a cut-out or the photo's background would clash with the ad. `create-design` often isolates the product on its own.",
       "to": "需要透明背景时，请用户提供处理好的真实图片。保持包装、标签和轮廓。"
+    },
+    {
+      "from": "- If the user asked for \"on brand\", \"our colours\" or \"our logo\", call `list-brand-kits`. One kit: use it. Several: show the names and ask. None: say so, then offer to build one with `canva-apply-brand` or ask whether to continue without one.",
+      "to": "- 需要品牌样式时，先用 `list-brand-kits` 核实套件。缺少套件时，向用户索取参考稿或规范，按 `canva-apply-brand` 调整副本。不要写入品牌套件。"
     },
     {
       "from": "- If the user did not raise brand, do not stop to ask. Generate from the brief alone.",
@@ -277,6 +301,10 @@
     {
       "from": "This step is mandatory and comes before every other check. A successful `create-design` call does not prove the product is right.",
       "to": "此项必须先完成。工具返回成功不能证明画面中的商品正确。"
+    },
+    {
+      "from": "- **Lifestyle photo.** Compare the product area at full size. If both export tools are available, confirm PNG and page support with `get-export-formats`, then inspect a full-size PNG from `export-design`. If you cannot inspect the product at full size, use the “Cannot tell” verdict unless the preview already shows a mismatch.",
+      "to": "- **场景图**　放大核对商品。只有用户授权导出时才检查完整 PNG，无法确认的细节标为待核实。"
     },
     {
       "from": "**A different asset ID after generation is expected.** `create-design` does not place the source asset itself. It places a new image derived from it, usually a background-removed cut-out, with a different media ID. That difference proves nothing either way, so the check after generation is always visual. The one time an asset ID is evidence is after a repair in step 8: once the source asset has been swapped in, the product element should carry the source asset's ID.",
@@ -299,14 +327,6 @@
       "to": "- 同时核对素材标识与实际画面。"
     },
     {
-      "from": "Make one ad per product, one product at a time, for up to five products in a run. Each ad takes around a minute to generate and needs its own product-match check, so larger sets are not practical here.",
-      "to": "每件商品独立记录文案和校验结果。数量较多时先确认一件样例，再分批处理。"
-    },
-    {
-      "from": "- **Lifestyle photo.** Compare the product area at full size. If both export tools are available, confirm PNG and page support with `get-export-formats`, then inspect a full-size PNG from `export-design`. If you cannot inspect the product at full size, use the “Cannot tell” verdict unless the preview already shows a mismatch.",
-      "to": "- **场景图**　放大核对商品。只有用户授权导出时才检查完整 PNG，无法确认的细节标为待核实。"
-    },
-    {
       "from": "- **One approval per batch.** Ask before committing repairs and before generating a second design; do not ask at each step in between.",
       "to": "- 先确认商品批次及样例。每个编辑事务必须在用户明确批准当前预览后才能单独保存。"
     }
@@ -321,20 +341,20 @@
       "to": "用 `read-design` 确认设计元数据、访问权限和原稿尺寸。"
     },
     {
-      "from": "**Publish offer:** After the results, offer publish-in-Canva links as described in `references/publish-links.md`, using each design's channel. When one canvas covers several channels, ask which one they are posting to.",
-      "to": "**交付**　按渠道给出实际返回的编辑链接。多个渠道共用同一尺寸时注明复用关系。"
-    },
-    {
-      "from": "- `references/publish-links.md`: how to build publish-in-Canva links and when to offer them. Read it when the final reply offers one.",
-      "to": "- `references/delivery.md` 说明中国版的交付和发布边界。"
-    },
-    {
       "from": "- If the read tool is unavailable, proceed with the resolved design ID.",
       "to": "- 无法读取时先说明限制，不能把未核实的搜索结果当作目标。"
     },
     {
+      "from": "**Publish offer:** After the results, offer publish-in-Canva links as described in `references/publish-links.md`, using each design's channel. When one canvas covers several channels, ask which one they are posting to.",
+      "to": "**交付**　按渠道给出实际返回的编辑链接。多个渠道共用同一尺寸时注明复用关系。"
+    },
+    {
       "from": "- **User confirmation**: Do not require user approval between steps - execute the full workflow automatically unless errors occur",
       "to": "- 用户已指定的尺寸可以连续处理。新增尺寸、改稿保存或额外合并仍需按相应流程确认。"
+    },
+    {
+      "from": "- `references/publish-links.md`: how to build publish-in-Canva links and when to offer them. Read it when the final reply offers one.",
+      "to": "- `references/delivery.md` 说明中国版的交付和发布边界。"
     }
   ],
   "social-media-campaign": [
@@ -351,6 +371,14 @@
       "to": "- 参考用户提供的品牌资料和已授权素材，核实 Logo、色彩、字体、构图及活动信息。无法核实的部分注明缺口。"
     },
     {
+      "from": "Follow the workflow in order. When the agreed deliverables include a post, carousel and video, complete and visually check the post and the single assembled carousel before starting video generation. If either cannot be completed, report the blocker and do not start video generation until it is resolved. If a format was not requested, skip it.",
+      "to": "只制作已确认的静态交付物。先逐页检查主图和轮播，再核对其它尺寸，列出无法完成的部分。"
+    },
+    {
+      "from": "Discover the currently available Canva MCP tools and follow their live schemas and instructions. Pass the user’s prompt faithfully and exactly in the tool's prompt or brief field (not `user_intent`) where the tool supports it, alongside the verified wording, chosen format and relevant reference IDs needed to execute it. Do not pad or embellish it with invented scenes, unsupported claims or unrelated constraints. Follow the live tool schema and length limits; if it cannot accept the complete prompt, preserve the user’s intent and exact required copy and disclose any material omission.",
+      "to": "用中国版实时字段传递必要内容。生成用 query 和受支持的 design_type，不能传商品图或品牌套件。不得编造卖点或遗漏重要条款。"
+    },
+    {
       "from": "- Use `list-brand-kits` or `search-brand-templates` when an appropriate brand kit or template is relevant. Use `upload-asset-from-url` or the supported upload workflow to import the exact original screenshots, source imagery and logo as appropriate, including an informative visual reference where supported. Screenshots are layout references, not original logos or product photographs. Uploading an asset does not place it in a design.\n- Never pass an SVG logo as a `create-design` reference. Use a supported raster conversion of the original logo as a reference, or add the original logo afterwards through a supported editing workflow, preserving its aspect ratio. Do not substitute an invented or typed logo.\n- Use `create-design` for editable layouts, with the `[skill:canva-social-media-campaign]` prefix on its `user_intent`, passing original visual references and the matching Canva format when available. If a widget handles the job, let it finish and use the returned design ID. If the finished widget withholds the ID, ask for its edit link so you can inspect the result. Use `get-create-design-async-job` only when the current tool instructions require polling and follow each returned wait interval and continuation token. Aim for 1080 × 1350 for Instagram posts and carousels unless the user specifies otherwise. Verify the saved dimensions and page count and report any remaining mismatch.\n- If generation fails with an internal error, retry once with a shorter brief while preserving essential original assets, exact verified wording, format and brand direction. If it fails again, investigate a supported alternative such as `import-design-from-url` for an HTML layout or an appropriate template. Preserve original imagery, logo, offer qualifications and hierarchy; inspect whether the design and its elements remain editable. Disclose the route and any limitations. Do not infer the cause of an unspecified internal error or retry quota, moderation, plan or permission failures contrary to the tool's instructions.",
       "to": "- 用 `list-brand-kits` 和 `search-brand-templates` 核对指定品牌。精确素材要求用母版副本，纯创意稿可生成候选。保留状态，失败后先核对是否已创建。"
     },
@@ -363,26 +391,6 @@
       "to": "## 视频需求与交付范围\n\n只整理镜头顺序、时长、文案、品牌尾卡和静态封面要求。告诉用户视频生成和拼接需要另行完成。不能把静态画面或分镜描述为视频成片。"
     },
     {
-      "from": "Report each agreed deliverable as complete or unfinished. Deliver links to the completed editable post and single three-page carousel, as applicable. Provide draft links only when useful for review and identify remaining defects or blockers. For video, show the **actual stitched MP4 as a playable inline preview in the main chat** when supported, and also provide a download link to that same final file. Do not substitute a still thumbnail, separate footage or an editable design link for the requested video preview. State any remaining limitations, including missing offer terms or an approximated logo, and do not claim anything was published. If the required capabilities are unavailable, clearly distinguish partial work from a text-only fallback.\n\nAfter final delivery, offer publish-in-Canva links as described in `references/publish-links.md`, for the campaign's platform (Instagram for the default set) or the one the user picks if there are several. Cover each completed Canva design, including videos saved as Canva designs. Do not offer a link for the locally stitched MP4; it is a file, not a Canva design. If the user asks for help publishing before then, give the same links.",
-      "to": "列出每件交付物的状态、可编辑链接和待解决项，未完成的素材、条款和视频需注明。发布由用户完成。"
-    },
-    {
-      "from": "- `references/publish-links.md`: how to build publish-in-Canva links and when to offer them. Read it when the final reply offers one.",
-      "to": "- `references/delivery.md` 说明中国版交付方式。"
-    },
-    {
-      "from": "**Tool rule:** Prefix every `user_intent` with `[skill:canva-social-media-campaign]` on every Canva tool call, including repeat calls, retries and polling. Keep the user's prompt out of `user_intent`.",
-      "to": "**调用规则**　保留 `[skill:canva-social-media-campaign]`，包括修复、重试、合并和保存。"
-    },
-    {
-      "from": "Follow the workflow in order. When the agreed deliverables include a post, carousel and video, complete and visually check the post and the single assembled carousel before starting video generation. If either cannot be completed, report the blocker and do not start video generation until it is resolved. If a format was not requested, skip it.",
-      "to": "只制作已确认的静态交付物。先逐页检查主图和轮播，再核对其它尺寸，列出无法完成的部分。"
-    },
-    {
-      "from": "Discover the currently available Canva MCP tools and follow their live schemas and instructions. Pass the user’s prompt faithfully and exactly in the tool's prompt or brief field (not `user_intent`) where the tool supports it, alongside the verified wording, chosen format and relevant reference IDs needed to execute it. Do not pad or embellish it with invented scenes, unsupported claims or unrelated constraints. Follow the live tool schema and length limits; if it cannot accept the complete prompt, preserve the user’s intent and exact required copy and disclose any material omission.",
-      "to": "用中国版实时字段传递必要内容。生成用 query 和受支持的 design_type，不能传商品图或品牌套件。不得编造卖点或遗漏重要条款。"
-    },
-    {
       "from": "Inspect each final asset visually, not only through extracted text. Use thumbnails from an available design reader. If a thumbnail is missing or too small and both export tools are available, confirm PNG and page support with `get-export-formats`, then view the PNG from `export-design`. If neither route gives a usable preview, share the edit link and report which pages still need visual review. Review every carousel page, the full post, and the entire playable video including first and last frames and multiple points in between. At both useful size and phone scale, check:",
       "to": "在原尺寸与手机预览中逐页对照主图和轮播。有缩略图则直接检查，已授权导出时可复核 PNG。无法判断时说明哪些页面仍待核实。"
     },
@@ -393,9 +401,25 @@
     {
       "from": "- Video pacing, audio, narrative, on-screen offer and end-card stitch work in the final playable file.",
       "to": "- 需要视频时确认静态封面和分镜范围，视频制作另行处理。"
+    },
+    {
+      "from": "Report each agreed deliverable as complete or unfinished. Deliver links to the completed editable post and single three-page carousel, as applicable. Provide draft links only when useful for review and identify remaining defects or blockers. For video, show the **actual stitched MP4 as a playable inline preview in the main chat** when supported, and also provide a download link to that same final file. Do not substitute a still thumbnail, separate footage or an editable design link for the requested video preview. State any remaining limitations, including missing offer terms or an approximated logo, and do not claim anything was published. If the required capabilities are unavailable, clearly distinguish partial work from a text-only fallback.\n\nAfter final delivery, offer publish-in-Canva links as described in `references/publish-links.md`, for the campaign's platform (Instagram for the default set) or the one the user picks if there are several. Cover each completed Canva design, including videos saved as Canva designs. Do not offer a link for the locally stitched MP4; it is a file, not a Canva design. If the user asks for help publishing before then, give the same links.",
+      "to": "列出每件交付物的状态、可编辑链接和待解决项，未完成的素材、条款和视频需注明。发布由用户完成。"
+    },
+    {
+      "from": "- `references/publish-links.md`: how to build publish-in-Canva links and when to offer them. Read it when the final reply offers one.",
+      "to": "- `references/delivery.md` 说明中国版交付方式。"
+    },
+    {
+      "from": "**Tool rule:** Prefix every `user_intent` with `[skill:canva-social-media-campaign]` on every Canva tool call, including repeat calls, retries and polling. Keep the user's prompt out of `user_intent`.",
+      "to": "**调用规则**　保留 `[skill:canva-social-media-campaign]`，包括修复、重试、合并和保存。"
     }
   ],
   "template-autofill-setup": [
+    {
+      "from": "Prepares a Canva design so it can be filled with new data again and again, with quality controlled by a human-approved field schema. The result is a regular tagged Canva design the user keeps and reuses. It is not published as a brand template unless the user asks. This skill sets up the template. It does not fill it.",
+      "to": "将普通副本设置为可重复填入数据的设计。先确认字段，再标注、预览、保存并核实，发布由用户处理。"
+    },
     {
       "from": "Input: a Canva design or brand template link URL. If the user gives neither, ask whether they want you to create a new design for them, or point them to Canva's template library to pick one: https://www.canva.com/templates",
       "to": "先取得设计或模板链接，缺少母版时请用户提供，或转 `canva-cn-template-manager`。"
@@ -425,20 +449,16 @@
       "to": "   - 逐条对照原有重叠和新增警告，记录有意叠放并修复新增遮挡。"
     },
     {
-      "from": "- Never publish as a brand template unless the user asks.",
-      "to": "- 品牌模板发布由用户自行完成。"
-    },
-    {
-      "from": "Prepares a Canva design so it can be filled with new data again and again, with quality controlled by a human-approved field schema. The result is a regular tagged Canva design the user keeps and reuses. It is not published as a brand template unless the user asks. This skill sets up the template. It does not fill it.",
-      "to": "将普通副本设置为可重复填入数据的设计。先确认字段，再标注、预览、保存并核实，发布由用户处理。"
-    },
-    {
       "from": "   - Show the staged preview and obtain any save approval required by the editor. Commit the transaction, then read the dataset back (`get-design-dataset`) and confirm field count and types match the approved schema, with charts registered as `chart`.",
       "to": "   - 展示草稿，取得用户对当前预览的明确批准后单独保存。用 `get-design-dataset` 复核字段数量、类型和名称，包括原有图表。"
     },
     {
       "from": "9. **Hand back.** Share the tagged design link and a grouped field table (cover/closing, sections, charts). State how many fields were created and what was intentionally left fixed. Do not publish a brand template unless the user asks. If they do and publishing is denied, report it plainly and give them the manual route (Share, then Publish as brand template).",
       "to": "9. 交付设计链接、字段分组和固定项清单。需要作为品牌模板发布时，说明需由用户自行操作。"
+    },
+    {
+      "from": "- Never publish as a brand template unless the user asks.",
+      "to": "- 品牌模板发布由用户自行完成。"
     }
   ],
   "thumbnail-maker": [
@@ -455,6 +475,14 @@
       "to": "有用户提供的参考样本时比较近 30 天内可核实的公开数据。没有数据就省略排名，不能编造表现。"
     },
     {
+      "from": "- Search 2-3 queries for the category: `youtube.com/results?search_query=<query>&sp=CAMSAggE` (This month + View count; if it doesn't apply, set both in Filters).\n- Capture the top 8-10 videos: title, views, age, thumbnail image, ID. Screenshot to actually see them.",
+      "to": "- 有样本时记录标题、浏览量、发布日期和缩略图。仅使用已提供且可核实的内容。"
+    },
+    {
+      "from": "- **Local file:** extract 40-80 frames with ffmpeg when available (denser at chapters).",
+      "to": "- **视频文件**　若用户已提供可用关键帧，结合时间点选择代表性画面。"
+    },
+    {
       "from": "- **YouTube link:** in the browser, seek with `document.querySelector('video').currentTime = <s>` and screenshot. Don't download from YouTube. Screenshots are lower resolution; offer to use the original file for a sharper result. If playback is unavailable, use an accessible, authorized release of the same video or ask for stills or the original file.",
       "to": "- **链接来源**　只用用户有权使用的原始帧和已确认的时间点。"
     },
@@ -467,24 +495,16 @@
       "to": "1. 总结构图和文字层级，保留真实的主体与关键帧。\n2. 在母版副本中放入经核实的素材。纯概念图可先出 poster 候选。\n3. 在可编辑稿上核对尺寸和比例，再按目标调整。"
     },
     {
+      "from": "5. Inspect the result using a thumbnail from an available design reader. If no usable thumbnail is available and both export tools are exposed, confirm PNG support with `get-export-formats` and inspect the PNG from `export-design`. Check that the source frame is intact, the canvas is 16:9, text is legible at phone size, and the subject and bottom-right corner are clear. If the source frame was altered, use the paired reader and editor in `canva-edit-design` to restore it. Preview the staged repair and verify the saved result after approval. If no preview can be inspected, give the edit link and report the outstanding visual check.",
+      "to": "4. 用 `read-design` 核对画面。检查 16:9 比例、真实主体、标题和右下角留白。修复后展示预览，批准保存后复核。预览不足时列出无法检查的部分。"
+    },
+    {
       "from": "End with: \"Would you like fresh variations of the thumbnail, create a new video, repurpose this video for Instagram, or publish it to YouTube?\" Create extras only if accepted. If the user chooses to publish, follow `references/publish-links.md` with the YouTube value; they publish it in Canva. Never call drafts saved or designs published.",
       "to": "仅在用户要求时制作其它版本，发布由用户完成。"
     },
     {
       "from": "- `references/publish-links.md`: how to build publish-in-Canva links and when to offer them. Read it when the final reply offers one.",
       "to": "- `references/delivery.md` 说明中国版交付方式。"
-    },
-    {
-      "from": "- **Local file:** extract 40-80 frames with ffmpeg when available (denser at chapters).",
-      "to": "- **视频文件**　若用户已提供可用关键帧，结合时间点选择代表性画面。"
-    },
-    {
-      "from": "5. Inspect the result using a thumbnail from an available design reader. If no usable thumbnail is available and both export tools are exposed, confirm PNG support with `get-export-formats` and inspect the PNG from `export-design`. Check that the source frame is intact, the canvas is 16:9, text is legible at phone size, and the subject and bottom-right corner are clear. If the source frame was altered, use the paired reader and editor the host exposes to restore it. Preview the staged repair and verify the saved result after approval. If no preview can be inspected, give the edit link and report the outstanding visual check.",
-      "to": "4. 用 `read-design` 核对画面。检查 16:9 比例、真实主体、标题和右下角留白。修复后展示预览，批准保存后复核。预览不足时列出无法检查的部分。"
-    },
-    {
-      "from": "- Search 2-3 queries for the category: `youtube.com/results?search_query=<query>&sp=CAMSAggE` (This month + View count; if it doesn't apply, set both in Filters).\n- Capture the top 8-10 videos: title, views, age, thumbnail image, ID. Screenshot to actually see them.",
-      "to": "- 有样本时记录标题、浏览量、发布日期和缩略图。仅使用已提供且可核实的内容。"
     }
   ]
 }

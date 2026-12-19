@@ -3,11 +3,11 @@
   "version": "1.1.0",
   "description": "用可画中国版制作海报、演示文稿、小红书笔记和简历，复用母版、绘制矢量插画、校对内容并批量填充模板。",
   "author": {
-    "name": "WenqiOfficial",
-    "url": "https://github.com/WenqiOfficial"
+    "name": "WenqiOfficial"
   },
-  "homepage": "https://github.com/WenqiOfficial/canva-cn-codex-plugin",
-  "repository": "https://github.com/WenqiOfficial/canva-cn-codex-plugin",
+  "homepage": "https://github.com/WenqiOfficial/canva-cn-plugin",
+  "repository": "https://github.com/WenqiOfficial/canva-cn-plugin",
+  "license": "Apache-2.0",
   "keywords": [
     "canva",
     "可画",
@@ -32,11 +32,11 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/WenqiOfficial/canva-cn-codex-plugin",
+    "websiteURL": "https://github.com/WenqiOfficial/canva-cn-plugin",
     "defaultPrompt": [
       "把这份提纲做成可画演示文稿",
-      "设计一套小红书笔记封面",
-      "用这份表格批量填充品牌模板"
+      "用旧稿做一张新的可编辑海报",
+      "逐页核对活动日期和地点"
     ]
   }
 }
